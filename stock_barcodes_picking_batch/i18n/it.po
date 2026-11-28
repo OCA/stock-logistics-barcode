@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-02 12:21+0000\n"
-"PO-Revision-Date: 2025-01-10 15:06+0000\n"
+"PO-Revision-Date: 2026-11-28 17:46+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "Language: it\n"
@@ -15,17 +15,17 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.6.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.view_stock_barcodes_read_picking_batch_form
 msgid "<i class=\"fa fa-trash\" title=\"Remove\"/>"
-msgstr ""
+msgstr "<i class=\"fa fa-trash\" title=\"Rimuovi\"/>"
 
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.view_stock_barcodes_read_picking_batch_form
 msgid "<span class=\"d-none d-lg-block\">Validate</span>"
-msgstr ""
+msgstr "<span class=\"d-none d-lg-block\">Valida</span>"
 
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.view_stock_barcodes_read_picking_batch_form
@@ -35,12 +35,16 @@ msgid ""
 "                        This picking batch is already done\n"
 "                    </span>"
 msgstr ""
+"<span class=\"fa fa-6x mb-4 fa-exclamation-triangle\"/>\n"
+"                    <span class=\"fa fa-2x fa-exclamation-triangle\">\n"
+"                        Questo lotto di prelievo è già completato\n"
+"                    </span>"
 
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.view_stock_barcodes_pending_moves_kanban
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.view_stock_barcodes_todo_kanban
 msgid "<span class=\"fa fa-file-text-o me-1\" title=\"Picking\"/>"
-msgstr ""
+msgstr "<span class=\"fa fa-file-text-o me-1\" title=\"Prelievo\"/>"
 
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.view_stock_barcodes_read_picking_batch_form
@@ -49,6 +53,9 @@ msgid ""
 "o_stock_barcodes_location_dest_icon\" title=\"Destination Location\" "
 "invisible=\"picking_type_code in ('incoming', 'internal') and product_id\"/>"
 msgstr ""
+"<span class=\"fa fa-share text-center d-sm-none oe_span_small_icon "
+"o_stock_barcodes_location_dest_icon\" title=\"Ubicazione di destinazione\" "
+"invisible=\"picking_type_code in ('incoming', 'internal') and product_id\"/>"
 
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.stock_batch_picking_form
@@ -58,12 +65,12 @@ msgstr "<span class=\"o_stat_text\">Scansionare i codici a barre</span>"
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.view_stock_barcodes_read_picking_batch_form
 msgid "<strong class=\" d-none d-sm-block\">Dest. Location</strong>"
-msgstr ""
+msgstr "<strong class=\" d-none d-sm-block\">Ubicazione dest.</strong>"
 
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.view_stock_barcodes_read_picking_batch_form
 msgid "Are you sure to validate the picking ?"
-msgstr ""
+msgstr "Validare il prelievo?"
 
 #. module: stock_barcodes_picking_batch
 #. odoo-python
@@ -90,7 +97,7 @@ msgstr "Fare clic sulla puntina del lotto di prelievo per bloccarlo"
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_stock_barcodes_read_picking__company_id
 msgid "Company"
-msgstr ""
+msgstr "Azienda"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_stock_barcodes_read_picking__confirmed_moves
@@ -144,12 +151,12 @@ msgstr "Lotto di prelievo"
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_stock_barcodes_read_picking__picking_location_id
 msgid "Picking Location"
-msgstr ""
+msgstr "Ubicazione prelievo"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_stock_barcodes_read_picking__picking_location_dest_id
 msgid "Picking Location Dest"
-msgstr ""
+msgstr "Ubicazione dest. prelievo"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_stock_barcodes_read_picking__picking_mode
@@ -159,7 +166,7 @@ msgstr "Modo prelievo"
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_stock_barcodes_read_todo__picking_names
 msgid "Picking Names"
-msgstr ""
+msgstr "Nomi prelievi"
 
 #. module: stock_barcodes_picking_batch
 #: model:stock.barcodes.action,name:stock_barcodes_picking_batch.stock_barcodes_action_picking_batch
@@ -179,17 +186,17 @@ msgstr "Quantità lotto di prelievo"
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.stock_picking_batch_kanban
 msgid "Scan barcodes"
-msgstr ""
+msgstr "Scansiona codici a barre"
 
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.view_stock_barcodes_read_picking_batch_form
 msgid "Select a location with stock"
-msgstr ""
+msgstr "Seleziona un'ubicazione con giacenza"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_stock_barcodes_read_picking__picking_batch_show_check_availability
 msgid "Show Check Availability"
-msgstr ""
+msgstr "Mostra verifica disponibilità"
 
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.stock_batch_picking_form
@@ -215,7 +222,7 @@ msgstr "Fornitori"
 #. module: stock_barcodes_picking_batch
 #: model:stock.barcodes.action,name:stock_barcodes_picking_batch.stock_barcodes_action_picking_wave
 msgid "Wave transfers"
-msgstr ""
+msgstr "Trasferimenti a ondate"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model,name:stock_barcodes_picking_batch.model_wiz_stock_barcodes_read_picking
@@ -225,4 +232,4 @@ msgstr "Procedura guidata per leggere il codice a barre sul lotto di prelievo"
 #. module: stock_barcodes_picking_batch
 #: model:ir.model,name:stock_barcodes_picking_batch.model_wiz_stock_barcodes_read_todo
 msgid "Wizard to read barcode todo"
-msgstr ""
+msgstr "Procedura guidata per leggere i codici a barre da fare"
