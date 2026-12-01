@@ -416,8 +416,8 @@ class WizStockBarcodesRead(models.AbstractModel):
                 limit=1,
             )
 
-            self.env["bus.bus"]._sendone(
-                "stock_barcodes_scan",
+            self.send_bus_done(
+                "stock_barcodes_main_menu",
                 "actions_main_menu_barcode",
                 {
                     "action_ok": len(barcode_action) > 0,
@@ -915,8 +915,7 @@ class WizStockBarcodesRead(models.AbstractModel):
             }
             if title:
                 message["title"] = title
-            self.send_bus_done(
-                f"stock_barcodes-{self.ids[0]}",
-                f"stock_barcodes_notify-{self.ids[0]}",
-                message,
-            )
+            # The web client listens to the "stock_barcodes_notify" type and
+            # filters per record with res_model/res_id in the payload, so the
+            # type must not carry the record id.
+            self.send_bus_done("stock_barcodes_scan", "stock_barcodes_notify", message)

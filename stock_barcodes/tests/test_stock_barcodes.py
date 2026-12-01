@@ -617,7 +617,7 @@ class TestStockBarcodes(TestCommonStockBarcodes):
                 title=message_title, message=message
             )
             mock_msg.assert_called_once_with(
-                f"stock_barcodes-{self.wiz_scan_option_display_notification.ids[0]}",
-                f"stock_barcodes_notify-{self.wiz_scan_option_display_notification.ids[0]}",
+                "stock_barcodes_scan",
+                "stock_barcodes_notify",
                 message_notification,
             )

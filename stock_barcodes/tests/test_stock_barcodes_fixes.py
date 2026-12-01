@@ -63,3 +63,12 @@ class TestStockBarcodesFixes(TestCommonStockBarcodes):
         mock_send.assert_called_once_with(
             self.env.user.partner_id, "actions_barcode", {"valid_picking": True}
         )
+
+    def test_send_bus_done_current_user_only(self):
+        with patch.object(type(self.env["bus.bus"]), "_sendone") as mock_send:
+            self.wiz_scan.send_bus_done(
+                "stock_barcodes_scan", "stock_barcodes_edit_manual", {"a": 1}
+            )
+        mock_send.assert_called_once_with(
+            self.env.user.partner_id, "stock_barcodes_edit_manual", {"a": 1}
+        )

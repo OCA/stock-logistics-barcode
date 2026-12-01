@@ -214,7 +214,7 @@ class WizStockBarcodesReadTodo(models.TransientModel):
             wiz_barcode.product_qty = quant.qty_picked
 
         wiz_barcode.manual_entry = True
-        self.env["bus.bus"]._sendone(
+        wiz_barcode.send_bus_done(
             "stock_barcodes_scan",
             "stock_barcodes_edit_manual",
             {
