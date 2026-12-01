@@ -136,9 +136,34 @@ export class StockBarcodesFormController extends FormController {
         }
     }
 
+    /**
+     * The back arrow of the scanner header (`open_actions`) returns to the
+     * screen the scanner was opened from (the transfer form or list, with its
+     * breadcrumbs), and opens the barcode actions menu only when there is no
+     * previous screen. The control panel is hidden here, so this arrow is the
+     * only way back that keeps the breadcrumbs: the browser back button
+     * rebuilds them from the URL and loses the domains of actions returned by
+     * Python methods (e.g. the transfers of a sale order).
+     */
+    async beforeExecuteActionButton(clickParams) {
+        if (clickParams.name !== "open_actions" || !this._hasPreviousScreen()) {
+            return super.beforeExecuteActionButton(...arguments);
+        }
+        const proceed = await super.beforeExecuteActionButton(...arguments);
+        if (proceed !== false) {
+            this.env.config.historyBack();
+        }
+        return false;
+    }
+
     // -----------------------------
     // Internal helpers
     // -----------------------------
+
+    _hasPreviousScreen() {
+        const {breadcrumbs, historyBack} = this.env.config || {};
+        return Boolean(historyBack && breadcrumbs && breadcrumbs.length > 1);
+    }
 
     _stopScannerIfAny() {
         if (typeof this._stopBarcode === "function") {

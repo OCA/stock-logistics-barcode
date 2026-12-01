@@ -65,6 +65,10 @@
                 />
             </xpath>
             <field name="location_id" position="before">
+                <!-- The form only loads display_name with the control panel,
+                     hidden here: without it the breadcrumbs of the screens
+                     opened from the scanner name it "Unnamed" -->
+                <field name="display_name" invisible="1" />
                 <field name="picking_type_code" invisible="1" force_save="1" />
                 <field name="picking_id" invisible="1" force_save="1" />
                 <field name="show_detailed_operations" invisible="1" />
