@@ -794,8 +794,13 @@ class WizStockBarcodesReadPicking(models.TransientModel):
         return res
 
     def get_lot_by_removal_strategy(self):
+        # _gather can return quants without stock (e.g. leftover zero quantity
+        # quants after a reservation/unreservation cycle) that must not win the
+        # removal strategy pick over quants with stock.
         quants = first(
-            self.env["stock.quant"]._gather(self.product_id, self.location_id)
+            self.env["stock.quant"]
+            ._gather(self.product_id, self.location_id)
+            .filtered(lambda q: q.lot_id and q.quantity > 0)
         )
         # TODO: Perhaps update location_id from quant??
         self.lot_id = quants.lot_id
