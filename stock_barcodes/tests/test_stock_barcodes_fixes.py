@@ -72,3 +72,23 @@ class TestStockBarcodesFixes(TestCommonStockBarcodes):
         mock_send.assert_called_once_with(
             self.env.user.partner_id, "stock_barcodes_edit_manual", {"a": 1}
         )
+
+    def test_qty_available_several_quants(self):
+        """qty_available must sum all quants of the product in the location."""
+        package = self.StockQuantpackage.create({"name": "PKG-FIX-QTY"})
+        self.StockQuant._update_available_quantity(
+            self.product_wo_tracking, self.location_1, 5.0
+        )
+        self.StockQuant._update_available_quantity(
+            self.product_wo_tracking, self.location_1, 3.0, package_id=package
+        )
+        wiz = self.WizScanReadPicking.create(
+            {
+                "option_group_id": self.option_group_not_guided.id,
+                "picking_type_code": "internal",
+                "picking_mode": "picking",
+            }
+        )
+        wiz.location_id = self.location_1
+        wiz.product_id = self.product_wo_tracking
+        self.assertEqual(wiz.qty_available, 8.0)

@@ -149,10 +149,12 @@ class WizStockBarcodesReadPicking(models.TransientModel):
             domain_quant.append(("lot_id", "=", self.lot_id.id))
         # if self.package_id:
         #     domain_quant.append(('package_id', '=', self.package_id.id))
-        groups = self.env["stock.quant"].read_group(
-            domain_quant, ["quantity"], orderby="id", groupby=["id"]
+        # Sum all quants: there can be several ones for the same product and
+        # location (distinct lots, packages, owners...)
+        [[quantity_sum]] = self.env["stock.quant"]._read_group(
+            domain_quant, aggregates=["quantity:sum"]
         )
-        self.qty_available = groups[0]["quantity"] if len(groups) > 0 else 0.0
+        self.qty_available = quantity_sum or 0.0
         # Unexpected done quantities must reduce qty_available
         if self.lot_id:
             done_move_lines = self.move_line_ids.filtered(
