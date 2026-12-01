@@ -1,0 +1,65 @@
+# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+from unittest.mock import patch
+
+from odoo import Command
+from odoo.tests.common import tagged
+
+from .common import TestCommonStockBarcodes
+
+
+@tagged("post_install", "-at_install")
+class TestStockBarcodesFixes(TestCommonStockBarcodes):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.customer_location = cls.env.ref("stock.stock_location_customers")
+        cls.picking_type_out = cls.env.ref("stock.picking_type_out")
+        cls.picking_type_internal = cls.warehouse.int_type_id
+        cls.option_group_not_guided = cls._create_barcode_option_group()
+
+    def _create_picking(self, picking_type, location_dest, qty):
+        return self.StockPicking.create(
+            {
+                "picking_type_id": picking_type.id,
+                "location_id": self.stock_location.id,
+                "location_dest_id": location_dest.id,
+                "move_ids": [
+                    Command.create(
+                        {
+                            "name": self.product_wo_tracking.name,
+                            "product_id": self.product_wo_tracking.id,
+                            "product_uom_qty": qty,
+                            "product_uom": self.product_wo_tracking.uom_id.id,
+                            "location_id": self.stock_location.id,
+                            "location_dest_id": location_dest.id,
+                        }
+                    )
+                ],
+            }
+        )
+
+    def test_button_validate_several_pickings(self):
+        """Validating several pickings at once must not raise a singleton
+        error, neither with auto put in pack enabled."""
+        self.StockQuant._update_available_quantity(
+            self.product_wo_tracking, self.stock_location, 10.0
+        )
+        self.picking_type_internal.barcode_option_group_id = (
+            self.StockBarcodesOptionGroup.create(
+                {"name": "Auto put in pack", "auto_put_in_pack": True}
+            )
+        )
+        pickings = self._create_picking(
+            self.picking_type_internal, self.location_1, 1.0
+        ) | self._create_picking(self.picking_type_internal, self.location_1, 1.0)
+        pickings.action_confirm()
+        pickings.action_assign()
+        pickings.move_ids.picked = True
+        with patch.object(type(self.env["bus.bus"]), "_sendone") as mock_send:
+            pickings.button_validate()
+        self.assertEqual(set(pickings.mapped("state")), {"done"})
+        self.assertTrue(all(pickings.move_line_ids.mapped("result_package_id")))
+        # Validation notification is only sent to the current user
+        mock_send.assert_called_once_with(
+            self.env.user.partner_id, "actions_barcode", {"valid_picking": True}
+        )

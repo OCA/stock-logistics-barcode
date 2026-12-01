@@ -49,8 +49,9 @@ class StockPicking(models.Model):
             lambda p: p.picking_type_id.barcode_option_group_id.auto_put_in_pack
             and not p.move_line_ids.result_package_id
         )
-        if put_in_pack_picks:
-            put_in_pack_picks.action_put_in_pack()
+        # action_put_in_pack works on a single picking (ensure_one)
+        for picking in put_in_pack_picks:
+            picking.action_put_in_pack()
         context = self.env.context
         if not context.get("picking_ids_not_to_backorder", False) and context.get(
             "skip_backorder", False
@@ -64,9 +65,10 @@ class StockPicking(models.Model):
         if res is True and self.env.context.get("show_picking_type_action_tree", False):
             res = self[:1].picking_type_id.get_action_picking_tree_ready()
 
-        if self.state == "done":
+        # self can hold several pickings (e.g. mass validation from list view)
+        if self and all(picking.state == "done" for picking in self):
             self.env["bus.bus"]._sendone(
-                "stock_barcodes_scan", "actions_barcode", {"valid_picking": True}
+                self.env.user.partner_id, "actions_barcode", {"valid_picking": True}
             )
 
         return res
