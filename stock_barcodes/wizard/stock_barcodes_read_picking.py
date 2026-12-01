@@ -587,10 +587,19 @@ class WizStockBarcodesReadPicking(models.TransientModel):
             if candidate_domain:
                 lines = lines.filtered_domain(candidate_domain)
         available_qty = self.product_qty
+        # Pending demand = demand - already picked, in product UoM.
+        # Reserved quantities must not reduce it (partially available moves).
+        product_uom = self.product_id.uom_id
         max_quantity = sum(
-            sm.product_uom_qty
-            - (sm.quantity if sm.quantity != sm.product_uom_qty else 0)
+            sm.product_uom._compute_quantity(
+                sm.product_uom_qty, product_uom, round=False
+            )
             for sm in moves_todo
+        ) - sum(
+            sml.product_uom_id._compute_quantity(
+                sml.qty_picked, product_uom, round=False
+            )
+            for sml in moves_todo.move_line_ids
         )
         if (
             not self.option_group_id.code == "REL"

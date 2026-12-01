@@ -92,3 +92,31 @@ class TestStockBarcodesFixes(TestCommonStockBarcodes):
         wiz.location_id = self.location_1
         wiz.product_id = self.product_wo_tracking
         self.assertEqual(wiz.qty_available, 8.0)
+
+    def test_max_quantity_partially_available_move(self):
+        """A partially reserved move must accept scanning its reserved
+        quantity: the pending demand is demand - picked, not demand - reserved.
+        """
+        self.StockQuant._update_available_quantity(
+            self.product_wo_tracking, self.stock_location, 6.0
+        )
+        picking = self._create_picking(
+            self.picking_type_out, self.customer_location, 10.0
+        )
+        picking.action_confirm()
+        picking.action_assign()
+        self.assertEqual(picking.move_ids.state, "partially_available")
+        self.assertEqual(picking.move_ids.quantity, 6.0)
+        action = picking.action_barcode_scan(option_group=self.option_group_not_guided)
+        wiz = self.WizScanReadPicking.browse(action["res_id"])
+        wiz.location_id = self.stock_location
+        wiz.product_id = self.product_wo_tracking
+        wiz.product_qty = 6.0
+        res = wiz._process_stock_move_line()
+        self.assertTrue(res)
+        self.assertNotEqual(wiz.message_type, "more_match")
+        self.assertEqual(sum(picking.move_line_ids.mapped("qty_picked")), 6.0)
+        # Over the pending demand (10 - 6 picked = 4) is still rejected
+        wiz.product_qty = 5.0
+        self.assertFalse(wiz._process_stock_move_line())
+        self.assertEqual(wiz.message_type, "more_match")
