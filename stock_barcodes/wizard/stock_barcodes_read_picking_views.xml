@@ -32,7 +32,9 @@
                         class="btn btn-primary o_stock_barcodes_picking_ref"
                         data-hotkey="shift+o"
                     >
-                        <field name="picking_id" />
+                        <!-- Without link: clicking the name runs the button
+                             instead of stacking the transfer form -->
+                        <field name="picking_id" options="{'no_open': True}" />
                     </button>
                     <field name="partner_id" invisible="1" />
                     <span

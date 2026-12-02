@@ -20,6 +20,12 @@ import {useEffect} from "@odoo/owl";
 import {scanBarcode} from "@web/core/barcode/barcode_dialog";
 
 export class StockBarcodesFormController extends FormController {
+    /**
+     * Buttons that open the record the scanner works on, with the field that
+     * holds it. Other scanners (e.g. batches) can add theirs.
+     */
+    static openRecordButtons = {action_open_picking: "picking_id"};
+
     setup() {
         super.setup();
         // Needed to hide the odoo's navbar
@@ -137,16 +143,43 @@ export class StockBarcodesFormController extends FormController {
     }
 
     /**
-     * The back arrow of the scanner header (`open_actions`) returns to the
-     * screen the scanner was opened from (the transfer form or list, with its
-     * breadcrumbs), and opens the barcode actions menu only when there is no
-     * previous screen. The control panel is hidden here, so this arrow is the
-     * only way back that keeps the breadcrumbs: the browser back button
-     * rebuilds them from the URL and loses the domains of actions returned by
-     * Python methods (e.g. the transfers of a sale order).
+     * The scanner never stays in the breadcrumbs under another screen, so
+     * going back and forth between a transfer and its scanner does not pile
+     * up breadcrumbs. With a previous screen (the transfer form or list the
+     * scanner was opened from, with its breadcrumbs):
+     *
+     * - The back arrow of the header (`open_actions`) returns to it. Without
+     *   a previous screen it opens the barcode actions menu.
+     * - The button of the record (the transfer name) returns to it when it is
+     *   that record's form, and otherwise opens the record in place of the
+     *   scanner.
+     * - Validating returns to it, reloaded (see `get_action_after_validate`).
+     *
+     * The control panel is hidden here, so these buttons are the only way
+     * back that keeps the breadcrumbs: the browser back button rebuilds them
+     * from the URL and loses the domains of actions returned by Python
+     * methods (e.g. the transfers of a sale order).
      */
     async beforeExecuteActionButton(clickParams) {
-        if (clickParams.name !== "open_actions" || !this._hasPreviousScreen()) {
+        if (!this._hasPreviousScreen()) {
+            return super.beforeExecuteActionButton(...arguments);
+        }
+        const recordField = this.constructor.openRecordButtons[clickParams.name];
+        const goBack =
+            clickParams.name === "open_actions" ||
+            (recordField && this._previousScreenIsForm(recordField));
+        if (!goBack) {
+            if (recordField) {
+                clickParams.stackPosition = "replaceCurrentAction";
+            } else {
+                // Only for the buttons that work on the scanner (validate):
+                // the web client also copies it into the context of the
+                // action the button returns.
+                clickParams.buttonContext = {
+                    ...clickParams.buttonContext,
+                    stock_barcodes_back_to_previous_screen: true,
+                };
+            }
             return super.beforeExecuteActionButton(...arguments);
         }
         const proceed = await super.beforeExecuteActionButton(...arguments);
@@ -163,6 +196,20 @@ export class StockBarcodesFormController extends FormController {
     _hasPreviousScreen() {
         const {breadcrumbs, historyBack} = this.env.config || {};
         return Boolean(historyBack && breadcrumbs && breadcrumbs.length > 1);
+    }
+
+    /**
+     * Whether the previous screen is the form of the record held by the given
+     * many2one field of the scanner. The breadcrumb URL of a form ends with
+     * its record id (`/odoo/action-123/45`).
+     */
+    _previousScreenIsForm(fieldName) {
+        const value = this.model.root.data[fieldName];
+        const resId = Array.isArray(value) ? value[0] : value?.id;
+        const previous = this.env.config.breadcrumbs.at(-2);
+        return Boolean(
+            resId && previous?.isFormView && previous.url.endsWith(`/${resId}`)
+        );
     }
 
     _stopScannerIfAny() {
