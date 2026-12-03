@@ -164,6 +164,12 @@ class TestStockBarcodesPicking(TestCommonStockBarcodes):
                 self.wiz_scan_picking.display_name,
             )
 
+    def test_wiz_picking_open_picking(self):
+        action = self.wiz_scan_picking.action_open_picking()
+        self.assertEqual(action["type"], "ir.actions.act_window")
+        self.assertEqual(action["res_model"], "stock.picking")
+        self.assertEqual(action["res_id"], self.picking_in_01.id)
+
     def test_picking_wizard_scan_product(self):
         # self.wiz_scan_picking.manual_entry = True
         wiz_scan_picking = self.wiz_scan_picking.with_context(

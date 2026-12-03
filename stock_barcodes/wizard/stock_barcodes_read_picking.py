@@ -1031,10 +1031,15 @@ class WizStockBarcodesReadPicking(models.TransientModel):
         return action
 
     def action_open_picking(self):
-        for candidate_picking in self.candidate_picking_ids:
-            candidate_picking.with_context(
-                wiz_barcode_id=self.id, picking_id=self.picking_id.id
-            ).action_open_picking()
+        # Return the action of the candidate, otherwise the button showing the
+        # picking reference does nothing.
+        if not self.candidate_picking_ids:
+            return False
+        return (
+            self.candidate_picking_ids[:1]
+            .with_context(wiz_barcode_id=self.id, picking_id=self.picking_id.id)
+            .action_open_picking()
+        )
 
     def action_unlock_picking(self):
         for candidate_picking in self.candidate_picking_ids:
