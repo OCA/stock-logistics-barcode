@@ -82,11 +82,13 @@ class TestStockBarcodesGS1(TestStockBarcodes, MailCommon):
     def _assert_barcode_notification(
         self, message, title="GS-1 code", sticky=True, notif_type="danger"
     ):
+        # stock_barcodes sends the notifications to the current user partner
+        partner = self.env.user.partner_id
         self.assertBusNotifications(
-            [[self.cr.dbname, f"stock_barcodes-{self.wiz_scan.id}"]],
+            [(self.cr.dbname, partner._name, partner.id)],
             [
                 {
-                    "type": f"stock_barcodes_notify-{self.wiz_scan.id}",
+                    "type": "stock_barcodes_notify",
                     "payload": {
                         "message": message,
                         "type": notif_type,
