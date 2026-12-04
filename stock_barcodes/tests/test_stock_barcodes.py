@@ -6,7 +6,7 @@ import re
 from odoo.exceptions import ValidationError
 from odoo.tests.common import tagged
 
-from odoo.addons.stock_barcodes.models.stock_barcodes_action import FIELDS_NAME, REGEX
+from odoo.addons.stock_barcodes.models.stock_barcodes_action import REGEX
 
 from .common import TestCommonStockBarcodes
 
@@ -114,20 +114,41 @@ class TestStockBarcodes(TestCommonStockBarcodes):
 
         self.assertEqual(self.barcode_action_invalid._count_elements(), 0)
         self.barcode_action_valid.context = "{'search_default_code': 1}"
-        self.assertEqual(self.barcode_action_valid._count_elements(), 6)
+        # No operation type has 1 as code, so nothing is counted
+        self.assertEqual(self.barcode_action_valid._count_elements(), 0)
         field_value_name = (
             self.barcode_action_valid.context.strip("{}").split(",")[0].split(":")
         )
-        field_name = field_value_name[0].split("search_default_")[1].strip("'")
         self.assertTrue("search_default_" in self.barcode_action_valid.context)
-        self.assertFalse(
-            hasattr(
-                self.barcode_action_valid.action_window_id.res_model,
-                FIELDS_NAME.get(field_name, field_name),
-            )
-        )
         field_values = field_value_name[1].strip()
         self.assertTrue(field_values.isdigit())
+        self.barcode_action_valid.context = "{'search_default_code': 'incoming'}"
+        self.assertEqual(
+            self.barcode_action_valid._count_elements(),
+            self.env["stock.picking.type"].search_count([("code", "=", "incoming")]),
+        )
+        # The shipped actions' context: the filter key counts set option groups only
+        self.env["stock.picking.type"].search([("code", "=", "incoming")])[
+            :1
+        ].barcode_option_group_id = self._create_barcode_option_group()
+        self.barcode_action_valid.context = (
+            "{'search_default_code': 'incoming', 'search_default_barcode_options': 1}"
+        )
+        self.assertEqual(
+            self.barcode_action_valid._count_elements(),
+            self.env["stock.picking.type"].search_count(
+                [("code", "=", "incoming"), ("barcode_option_group_id", "!=", False)]
+            ),
+        )
+        # A model without the option group field must not break the count
+        self.barcode_action_valid.action_window_id = self.env.ref(
+            "stock.action_location_form"
+        )
+        self.barcode_action_valid.context = "{'search_default_barcode_options': 1}"
+        self.assertEqual(
+            self.barcode_action_valid._count_elements(),
+            self.env["stock.location"].search_count([]),
+        )
 
         with self.assertRaises(IndexError):
             self.barcode_action_invalid.context = "{'search_default_'}"
