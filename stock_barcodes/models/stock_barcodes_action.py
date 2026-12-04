@@ -97,17 +97,15 @@ class StockBarcodesAction(models.Model):
                         if field_value_format.isdigit()
                         else field_value_format
                     )
+                    res_model = self.action_window_id.res_model
+                    model_field = FIELDS_NAME.get(field_name, field_name)
+                    if not res_model or model_field not in self.env[res_model]._fields:
+                        return False
                     if field_name in FIELDS_NAME:
                         # The key is a search view filter, so the value is only
                         # the flag enabling it. Mirror the filter domain.
-                        return (FIELDS_NAME[field_name], "!=", False)
-                    if (
-                        self.action_window_id.res_model
-                        and field_name
-                        in self.env[self.action_window_id.res_model]._fields
-                    ):
-                        return (field_name, "=", field_value)
-                    return False
+                        return (model_field, "!=", False)
+                    return (field_name, "=", field_value)
                 else:
                     return ()
 
