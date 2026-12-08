@@ -1,0 +1,12 @@
+id,name,model_id,group_id/id,operation,domain
+access_wiz_stock_barcodes_new_packaging,access_wiz_stock_barcodes_new_packaging,wiz.stock.barcodes.new.packaging,base.group_user,crud,
+access_wiz_stock_barcodes_read_picking,access_wiz_stock_barcodes_read_picking,wiz.stock.barcodes.read.picking,base.group_user,crud,
+access_wiz_stock_barcodes_new_lot,access_wiz_stock_barcodes_new_lot,wiz.stock.barcodes.new.lot,base.group_user,crud,
+access_stock_barcodes_action_manager,access_stock_barcodes_action_manager,stock.barcodes.action,base.group_system,crud,
+access_stock_barcodes_action,access_stock_barcodes_action,stock.barcodes.action,base.group_user,r,
+access_stock_barcodes_option_group,access_stock_barcodes_option_group,stock.barcodes.option.group,base.group_user,crud,
+access_stock_barcodes_option,access_stock_barcodes_option,stock.barcodes.option,base.group_user,crud,
+access_wiz_stock_barcodes_read_todo,access_wiz_stock_barcodes_read_todo,wiz.stock.barcodes.read.todo,base.group_user,crud,
+access_wiz_stock_barcodes_read_inventory,access_wiz_stock_barcodes_read_inventory,wiz.stock.barcodes.read.inventory,base.group_user,crud,
+access_wiz_stock_barcodes_product_info,access_wiz_stock_barcodes_product_info,wiz.stock.barcodes.product.info,base.group_user,crud,
+access_wiz_stock_barcodes_product_info_location,access_wiz_stock_barcodes_product_info_location,wiz.stock.barcodes.product.info.location,base.group_user,crud,

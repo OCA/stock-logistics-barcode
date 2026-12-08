@@ -72,7 +72,7 @@ class TestStockBarcodesPicking(TestCommonStockBarcodes):
                             {
                                 "product_id": cls.product_tracking.id,
                                 "product_uom_qty": 3,
-                                "product_uom": cls.product_tracking.uom_id.id,
+                                "uom_id": cls.product_tracking.uom_id.id,
                                 "location_id": cls.stock_location.id,
                                 "location_dest_id": cls.customer_location.id,
                             }
@@ -96,7 +96,7 @@ class TestStockBarcodesPicking(TestCommonStockBarcodes):
                             {
                                 "product_id": cls.product_wo_tracking.id,
                                 "product_uom_qty": 3,
-                                "product_uom": cls.product_wo_tracking.uom_id.id,
+                                "uom_id": cls.product_wo_tracking.uom_id.id,
                                 "location_id": cls.supplier_location.id,
                                 "location_dest_id": cls.stock_location.id,
                             }
@@ -105,7 +105,7 @@ class TestStockBarcodesPicking(TestCommonStockBarcodes):
                             {
                                 "product_id": cls.product_wo_tracking.id,
                                 "product_uom_qty": 5,
-                                "product_uom": cls.product_wo_tracking.uom_id.id,
+                                "uom_id": cls.product_wo_tracking.uom_id.id,
                                 "location_id": cls.supplier_location.id,
                                 "location_dest_id": cls.stock_location.id,
                             }
@@ -114,7 +114,7 @@ class TestStockBarcodesPicking(TestCommonStockBarcodes):
                             {
                                 "product_id": cls.product_tracking.id,
                                 "product_uom_qty": 3,
-                                "product_uom": cls.product_tracking.uom_id.id,
+                                "uom_id": cls.product_tracking.uom_id.id,
                                 "location_id": cls.supplier_location.id,
                                 "location_dest_id": cls.stock_location.id,
                             }
@@ -123,7 +123,7 @@ class TestStockBarcodesPicking(TestCommonStockBarcodes):
                             {
                                 "product_id": cls.product_tracking.id,
                                 "product_uom_qty": 5,
-                                "product_uom": cls.product_tracking.uom_id.id,
+                                "uom_id": cls.product_tracking.uom_id.id,
                                 "location_id": cls.supplier_location.id,
                                 "location_dest_id": cls.stock_location.id,
                             }
@@ -196,7 +196,7 @@ class TestStockBarcodesPicking(TestCommonStockBarcodes):
                             {
                                 "product_id": self.product_wo_tracking.id,
                                 "product_uom_qty": 2,
-                                "product_uom": self.product_wo_tracking.uom_id.id,
+                                "uom_id": self.product_wo_tracking.uom_id.id,
                                 "location_id": self.stock_location.id,
                                 "location_dest_id": self.customer_location.id,
                             }
@@ -236,7 +236,7 @@ class TestStockBarcodesPicking(TestCommonStockBarcodes):
                             {
                                 "product_id": self.product_wo_tracking.id,
                                 "product_uom_qty": 2,
-                                "product_uom": self.product_wo_tracking.uom_id.id,
+                                "uom_id": self.product_wo_tracking.uom_id.id,
                                 "location_id": self.supplier_location.id,
                                 "location_dest_id": self.stock_location.id,
                             }
@@ -271,7 +271,7 @@ class TestStockBarcodesPicking(TestCommonStockBarcodes):
                         {
                             "product_id": self.product_wo_tracking.id,
                             "product_uom_qty": 3,
-                            "product_uom": self.product_wo_tracking.uom_id.id,
+                            "uom_id": self.product_wo_tracking.uom_id.id,
                             "location_id": self.supplier_location.id,
                             "location_dest_id": self.stock_location.id,
                         }
@@ -317,7 +317,7 @@ class TestStockBarcodesPicking(TestCommonStockBarcodes):
                             {
                                 "product_id": self.product_tracking_serial.id,
                                 "product_uom_qty": 2,
-                                "product_uom": self.product_tracking_serial.uom_id.id,
+                                "uom_id": self.product_tracking_serial.uom_id.id,
                                 "location_id": self.supplier_location.id,
                                 "location_dest_id": self.stock_location.id,
                             }
@@ -645,7 +645,7 @@ class TestStockBarcodesPicking(TestCommonStockBarcodes):
                             {
                                 "product_id": self.product_tracking_serial.id,
                                 "product_uom_qty": 1,
-                                "product_uom": self.product_tracking_serial.uom_id.id,
+                                "uom_id": self.product_tracking_serial.uom_id.id,
                                 "location_id": self.stock_location.id,
                                 "location_dest_id": self.customer_location.id,
                             }
@@ -1045,7 +1045,7 @@ class TestStockBarcodesPicking(TestCommonStockBarcodes):
                         {
                             "product_id": product_serial.id,
                             "product_uom_qty": 1,
-                            "product_uom": product_serial.uom_id.id,
+                            "uom_id": product_serial.uom_id.id,
                             "location_id": self.supplier_location.id,
                             "location_dest_id": self.stock_location.id,
                         }

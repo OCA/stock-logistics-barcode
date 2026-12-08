@@ -77,7 +77,7 @@ class TestStockMove(TestCommonStockBarcodes):
                     Command.create(
                         {
                             "product_id": product.id,
-                            "product_uom": product.uom_id.id,
+                            "uom_id": product.uom_id.id,
                             "product_uom_qty": 5,
                             "location_id": self.location_1.id,
                             "location_dest_id": destination.id,

@@ -80,8 +80,7 @@ class StockPicking(models.Model):
         ):
             # Notify only the validating user, with the same envelope expected
             # by the "stock_barcodes_scan" subscription of the web client.
-            self.env["bus.bus"]._sendone(
-                self.env.user.partner_id,
+            self.env.user._bus_send(
                 "stock_barcodes_scan",
                 {"type": "actions_barcode", "payload": {"valid_picking": True}},
             )
@@ -98,7 +97,7 @@ class StockPicking(models.Model):
             if res["params"].get("anotherAction"):
                 _logger.error(
                     "Several modules try adding anotherAction param in stock.picking "
-                    "button_validate method",
+                    "button_validate method: %s, %s",
                     res["params"]["anotherAction"],
                     after_validate_action,
                 )

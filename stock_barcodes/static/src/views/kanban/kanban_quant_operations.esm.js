@@ -9,10 +9,11 @@
  * is done on the KanbanRecord.
  */
 
+import {BusPlugin} from "@bus/services/bus_plugin";
+import {useLayoutEffect} from "@web/owl2/utils";
 import {CANCEL_GLOBAL_CLICK, KanbanRecord} from "@web/views/kanban/kanban_record";
-import {onMounted, onPatched, useEffect} from "@odoo/owl";
+import {onMounted, onPatched, usePlugin} from "@odoo/owl";
 import {patch} from "@web/core/utils/patch";
-import {useService} from "@web/core/utils/hooks";
 
 const QUANTS_SELECTOR = "div[name='inventory_quant_ids']";
 const INVENTORY_WIZARD = "wiz.stock.barcodes.read.inventory";
@@ -45,7 +46,7 @@ patch(KanbanRecord.prototype, {
         if (!this.isBarcodeInventoryQuant) {
             return;
         }
-        const busService = useService("bus_service");
+        const busService = usePlugin(BusPlugin);
         const refresh = () => {
             const container = this.rootRef.el?.closest(QUANTS_SELECTOR);
             if (container && enabledQuantId === this.props.record.resId) {
@@ -63,7 +64,7 @@ patch(KanbanRecord.prototype, {
         };
         onMounted(refresh);
         onPatched(refresh);
-        useEffect(
+        useLayoutEffect(
             () => {
                 busService.subscribe("stock_barcodes_kanban_update", onKanbanUpdate);
                 return () =>

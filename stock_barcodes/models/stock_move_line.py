@@ -15,7 +15,7 @@ class StockMoveLine(models.Model):
         store=True,
     )
 
-    @api.depends("qty_picked", "quantity", "product_uom_id")
+    @api.depends("qty_picked", "quantity", "uom_id")
     def _compute_barcode_scan_state(self):
         for line in self:
             if line.barcode_scan_state == "done_forced" and line.qty_picked:
@@ -24,7 +24,7 @@ class StockMoveLine(models.Model):
                 line.barcode_scan_state = "done_forced"
             elif (
                 line.qty_picked
-                and line.product_uom_id.compare(line.qty_picked, line.quantity) >= 0
+                and line.uom_id.compare(line.qty_picked, line.quantity) >= 0
             ):
                 line.barcode_scan_state = "done"
             else:

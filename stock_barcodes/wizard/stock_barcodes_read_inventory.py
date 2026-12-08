@@ -115,7 +115,7 @@ class WizStockBarcodesReadInventory(models.TransientModel):
         quant to avoid losing the traceability.
         """
         if (
-            self.product_id.tracking != "none"
+            (not self.product_id or self.product_id.tracking)
             and self.lot_name
             and not self.lot_id
             and self.create_lot

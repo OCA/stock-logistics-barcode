@@ -17,7 +17,7 @@ class TestScanAllocation(ScanUomCommon):
         second_move = first_move.copy(
             {
                 "product_uom_qty": 1,
-                "product_uom": self.unit.id,
+                "uom_id": self.unit.id,
                 "move_line_ids": [],
                 "state": "draft",
             }
@@ -53,7 +53,7 @@ class TestScanAllocation(ScanUomCommon):
                 "move_id": first_move.id,
                 "picking_id": picking.id,
                 "product_id": self.product_wo_tracking.id,
-                "product_uom_id": self.unit.id,
+                "uom_id": self.unit.id,
                 "quantity": 2,
                 "location_id": picking.location_id.id,
                 "location_dest_id": picking.location_dest_id.id,
@@ -165,7 +165,7 @@ class TestScanSiblingMoves(TestCommonStockBarcodes):
                             "description_picking": f"order line {index}",
                             "product_id": product.id,
                             "product_uom_qty": demand,
-                            "product_uom": product.uom_id.id,
+                            "uom_id": product.uom_id.id,
                             "location_id": self.stock_location.id,
                             "location_dest_id": self.customer_location.id,
                         }

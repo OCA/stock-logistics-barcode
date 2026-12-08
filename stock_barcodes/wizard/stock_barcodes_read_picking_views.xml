@@ -24,7 +24,7 @@
                         invisible="display_menu"
                         data-hotkey="0"
                     >
-                        <i class="fa fa-chevron-left text-white" />
+                        <i class="oi text-white" data-icon="chevron_left" />
                     </button>
                     <button
                         name="action_open_picking"
@@ -92,7 +92,8 @@
                     <div class="d-flex align-items-center gap-1">
                         <!-- Small screens: the icon replaces the selection button -->
                         <span
-                            class="fa fa-share text-center d-sm-none oe_span_small_icon o_stock_barcodes_location_dest_icon"
+                            class="oi text-center d-sm-none oe_span_small_icon o_stock_barcodes_location_dest_icon"
+                            data-icon="share"
                             title="Destination Location"
                             invisible="picking_type_code in ('incoming', 'internal') and product_id"
                         />
@@ -101,7 +102,7 @@
                             name="action_select_location_stock"
                             type="object"
                             context="{'location_stock_field': 'location_dest_id', 'location_stock_reverse': True}"
-                            icon="fa-share"
+                            icon="share"
                             title="Select a location with stock"
                             invisible="picking_type_code not in ('incoming', 'internal') or not product_id"
                         />
@@ -120,7 +121,7 @@
                             name="action_select_location_stock"
                             type="object"
                             context="{'location_stock_field': 'location_dest_id', 'location_stock_reverse': True}"
-                            icon="fa-share fa-1x"
+                            icon="share"
                             title="Select a location with stock"
                             invisible="picking_type_code not in ('incoming', 'internal') or not product_id"
                         />
@@ -136,8 +137,8 @@
                     invisible="picking_state != 'done'"
                     class="oe_kanban_picking_done bg-dark d-flex flex-column justify-content-center align-items-center text-white"
                 >
-                    <span class="fa fa-6x mb-4 fa-exclamation-triangle" />
-                    <span class="fa fa-2x fa-exclamation-triangle">
+                    <span class="oi oi-6x mb-4" data-icon="warning" />
+                    <span class="oi oi-2x" data-icon="warning">
                         This picking is already done
                     </span>
                 </div>
@@ -179,7 +180,7 @@
                             <field name="product_id" />
                             <field name="qty_picked" />
                             <field name="quantity" />
-                            <field name="product_uom_id" />
+                            <field name="uom_id" />
                             <field name="location_id" />
                             <field name="location_dest_id" />
                             <field name="lot_id" />
@@ -202,7 +203,8 @@
                                                 class="o_stock_barcodes_detailed_operation_meta"
                                             >
                                                 <span
-                                                    class="fa fa-map-marker me-1"
+                                                    class="oi me-1"
+                                                    data-icon="location_on"
                                                     title="Location"
                                                 />
                                                 <t
@@ -253,7 +255,11 @@
                                                 class="btn btn-op-big btn-outline-secondary o_stock_barcodes_detailed_operation_remove"
                                                 context="{'wiz_barcode_id': parent.id}"
                                             >
-                                                <i class="fa fa-trash" title="Remove" />
+                                                <i
+                                                    class="oi oi-filled"
+                                                    data-icon="delete"
+                                                    title="Remove"
+                                                />
                                             </button>
                                         </div>
                                     </div>
@@ -280,7 +286,8 @@
                     name="action_put_in_pack"
                     help="Put in pack"
                     type="object"
-                    icon="fa-cube fa-2x"
+                    icon="deployed_code"
+                    icon_class="oi-2x"
                     title="Put in Pack"
                     invisible="picking_state in ('draft', 'done', 'cancel') or not display_menu"
                     class="btn btn-secondary w-100 oe_kanban_action_button btn-sm text-uppercase
@@ -294,7 +301,7 @@
                 <button
                     name="action_validate_picking"
                     type="object"
-                    icon="fa-check"
+                    icon="check"
                     class="btn btn-secondary w-100 oe_kanban_action_button btn-sm text-uppercase
                     d-flex justify-content-center align-items-center fs-2"
                     invisible="picking_state not in ('draft', 'assigned', 'confirmed') or not pending_move_ids"
@@ -306,7 +313,7 @@
                 <button
                     name="action_validate_picking"
                     type="object"
-                    icon="fa-check"
+                    icon="check"
                     class="btn btn-primary w-100 oe_kanban_action_button btn-sm text-uppercase
                     d-flex justify-content-center align-items-center fs-2"
                     invisible="picking_state not in ('draft', 'assigned', 'confirmed') or pending_move_ids"
@@ -329,7 +336,7 @@
                     name="action_show_detailed_operations"
                     type="object"
                     title="Detailed operations"
-                    icon="fa-eye"
+                    icon="visibility"
                     invisible="move_line_ids == False or show_detailed_operations"
                     class="btn-secondary oe_kanban_action_button btn-sm fs-1"
                 />
@@ -338,7 +345,7 @@
                     name="action_show_detailed_operations"
                     type="object"
                     title="Detailed operations"
-                    icon="fa-eye-slash"
+                    icon="visibility_off"
                     invisible="move_line_ids == False or not show_detailed_operations"
                     class="btn-secondary oe_kanban_action_button btn-sm fs-1"
                 />

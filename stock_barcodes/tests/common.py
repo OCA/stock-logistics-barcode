@@ -257,7 +257,7 @@ class TestCommonStockBarcodes(TransactionCase):
                 "name": "Product test wo lot tracking",
                 "type": "consu",
                 "is_storable": True,
-                "tracking": "none",
+                "tracking": False,
                 "barcode": "8480000723208",
                 "uom_ids": [
                     Command.create(
@@ -456,7 +456,7 @@ class TestCommonStockBarcodes(TransactionCase):
         values_move = {
             "product_id": cls.product_tracking.id,
             "product_uom_qty": 1.0,
-            "product_uom": cls.product_tracking.uom_id.id,
+            "uom_id": cls.product_tracking.uom_id.id,
             "location_id": cls.stock_location.id,
             "location_dest_id": cls.stock_location.id,
             "state": "draft",

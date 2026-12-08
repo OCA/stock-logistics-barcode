@@ -1,15 +1,19 @@
-import {Component, markup, onWillStart, useEffect} from "@odoo/owl";
+import {BarcodePlugin} from "@barcodes/barcode_plugin";
+import {BusPlugin} from "@bus/services/bus_plugin";
+import {Component, markup, onWillStart, usePlugin} from "@odoo/owl";
+import {NotificationPlugin} from "@web/core/notifications/notification_plugin";
 import {useBus, useService} from "@web/core/utils/hooks";
 import {_t} from "@web/core/l10n/translation";
 import {browser} from "@web/core/browser/browser";
 import {registry} from "@web/core/registry";
+import {useLayoutEffect} from "@web/owl2/utils";
 
 export class StockBarcodesMainMenu extends Component {
     setup() {
         this.actionService = useService("action");
         this.ormService = useService("orm");
-        const busService = useService("bus_service");
-        const notification = useService("notification");
+        const busService = usePlugin(BusPlugin);
+        const notification = usePlugin(NotificationPlugin);
         this.modelBarcodeAction = "stock.barcodes.action";
         this.homeMenuService = this.env.services.home_menu || null;
         onWillStart(async () => {
@@ -19,7 +23,7 @@ export class StockBarcodesMainMenu extends Component {
         // Capture the scanner input on this screen and let the server look
         // up the barcode action; the reply comes back through the
         // "actions_main_menu_barcode" bus notification handled below.
-        const barcodeService = useService("barcode");
+        const barcodeService = usePlugin(BarcodePlugin);
         useBus(barcodeService.bus, "barcode_scanned", (ev) =>
             this._onBarcodeScanned(ev.detail.barcode)
         );
@@ -32,7 +36,7 @@ export class StockBarcodesMainMenu extends Component {
                 type: "danger",
             });
         };
-        useEffect(
+        useLayoutEffect(
             () => {
                 // Subscribe() alone does not start the bus connection; make
                 // sure it is running so the scanned action can be received.

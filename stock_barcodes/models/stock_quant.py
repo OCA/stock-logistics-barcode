@@ -7,7 +7,7 @@ MODEL_UPDATE_INVENTORY = ["wiz.stock.barcodes.read.inventory"]
 
 class StockQuant(models.Model):
     _name = "stock.quant"
-    _inherit = ["stock.quant", "barcodes.barcode_events_mixin"]
+    _inherit = ["stock.quant", "stock.barcodes.events.mixin"]
 
     def action_barcode_inventory_quant_unlink(self):
         self.with_context(inventory_mode=True).action_clear_inventory_quantity()
@@ -30,7 +30,6 @@ class StockQuant(models.Model):
         return [
             "location_id",
             "product_id",
-            "product_uom_id",
             "lot_id",
             "package_id",
             "owner_id",
@@ -45,6 +44,7 @@ class StockQuant(models.Model):
             # Try to assign fields with the same name between quant and the scan wizard
             for fname in self._get_fields_to_edit():
                 wiz_barcode[fname] = quant[fname]
+            wiz_barcode.product_uom_id = quant.uom_id
             wiz_barcode.product_qty = quant.inventory_quantity
             wiz_barcode.edit_inventory_quant_id = quant
 
