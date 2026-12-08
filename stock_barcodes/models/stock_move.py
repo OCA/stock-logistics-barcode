@@ -25,8 +25,9 @@ class StockMove(models.Model):
         is unpicked first.
         """
         self.filtered(
-            lambda move: move.picked
-            and not any(line.picked for line in move.move_line_ids)
+            lambda move: (
+                move.picked and not any(line.picked for line in move.move_line_ids)
+            )
         ).picked = False
         self._action_assign()
 

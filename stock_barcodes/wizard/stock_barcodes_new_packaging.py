@@ -37,9 +37,11 @@ class WizStockBarcodesNewPackaging(models.TransientModel):
             [("relative_uom_id", "=", reference.id)]
         )
         return candidates.filtered(
-            lambda uom: uom.relative_uom_id == reference
-            and not float_compare(
-                uom.relative_factor, self.quantity, precision_digits=precision
+            lambda uom: (
+                uom.relative_uom_id == reference
+                and not float_compare(
+                    uom.relative_factor, self.quantity, precision_digits=precision
+                )
             )
         )[:1]
 
