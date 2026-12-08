@@ -279,6 +279,30 @@ class TestStockBarcodesReadInventory(TestCommonStockBarcodes):
                 {"type": "actions_barcode", "payload": {"apply_inventory": True}},
             )
 
+    def test_apply_inventory_from_reason_wizard_notifies(self):
+        # The Apply button of the barcode wizard opens the inventory reason
+        # wizard with the barcode_apply_inventory flag: it must reach the
+        # quants, although action_apply() replaces their context.
+        quant = self.StockQuant.with_context(inventory_mode=True).create(
+            {
+                "product_id": self.product_wo_tracking.id,
+                "location_id": self.location_2.id,
+                "inventory_quantity": 7,
+            }
+        )
+        reason_wizard = (
+            self.env["stock.inventory.adjustment.name"]
+            .with_context(default_quant_ids=quant.ids, barcode_apply_inventory=True)
+            .create({})
+        )
+        with patch.object(type(quant), "send_bus_done") as mock_bus:
+            reason_wizard.action_apply()
+            mock_bus.assert_any_call(
+                "stock_barcodes_scan",
+                {"type": "actions_barcode", "payload": {"apply_inventory": True}},
+            )
+        self.assertEqual(quant.quantity, 7)
+
     def test_refresh_inventory_quants_sends_bus(self):
         wiz = self.wiz_scan_read_inventory
         with patch.object(type(wiz), "send_bus_done") as mock_bus:

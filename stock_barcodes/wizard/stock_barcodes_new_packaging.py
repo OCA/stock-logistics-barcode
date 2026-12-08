@@ -6,7 +6,7 @@ from odoo.tools.float_utils import float_compare
 
 
 class WizStockBarcodesNewPackaging(models.TransientModel):
-    _inherit = "barcodes.barcode_events_mixin"
+    _inherit = "stock.barcodes.events.mixin"
     _name = "wiz.stock.barcodes.new.packaging"
     _description = "Wizard to create new product packaging from barcode scanner"
 

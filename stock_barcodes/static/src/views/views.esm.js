@@ -1,8 +1,14 @@
+import {useService} from "@web/core/utils/hooks";
 /* Copyright 2024 Akretion
 /* Copyright 2024 Tecnativa
  * License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). */
 
+import {BusPlugin} from "@bus/services/bus_plugin";
+import {usePlugin} from "@odoo/owl";
+import {NotificationPlugin} from "@web/core/notifications/notification_plugin";
+import {UIPlugin} from "@web/core/ui/ui_plugin";
 import {getVisibleElements, isVisible} from "@web/core/utils/ui";
+import {useLayoutEffect} from "@web/owl2/utils";
 import {FormController} from "@web/views/form/form_controller";
 import {KanbanController} from "@web/views/kanban/kanban_controller";
 import {ListController} from "@web/views/list/list_controller";
@@ -10,8 +16,6 @@ import {_t} from "@web/core/l10n/translation";
 import {browser} from "@web/core/browser/browser";
 import {isAllowedBarcodeModel} from "../utils/barcodes_models_utils.esm";
 import {patch} from "@web/core/utils/patch";
-import {useEffect} from "@odoo/owl";
-import {useService} from "@web/core/utils/hooks";
 import {waitVisibleElement} from "../utils/wait_visible_elment_helper.esm";
 
 let barcodeOverlaysVisible = false;
@@ -73,9 +77,9 @@ export function barcodeAddHotkeyOverlays(activeElement) {
 
 function setupView() {
     const actionService = useService("action");
-    const uiService = useService("ui");
-    const busService = useService("bus_service");
-    const notification = useService("notification");
+    const uiService = usePlugin(UIPlugin);
+    const busService = usePlugin(BusPlugin);
+    const notification = usePlugin(NotificationPlugin);
 
     const handleKeys = async (ev) => {
         if (ev.keyCode === 113) {
@@ -211,7 +215,7 @@ function setupView() {
     // leaked handler.
     const handleFormUpdateNotification = (notif) => handleNotification(notif);
 
-    useEffect(
+    useLayoutEffect(
         () => {
             // Keydown handler
             const onKeyDown = handleKeys;

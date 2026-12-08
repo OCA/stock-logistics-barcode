@@ -111,7 +111,7 @@
         <field name="auto_put_in_pack">True</field>
         <field name="is_manual_qty">False</field>
         <field name="is_manual_confirm">False</field>
-        <field name="barcode_guided_mode" />
+        <field name="barcode_guided_mode" eval="False" />
         <field name="show_pending_moves">pending</field>
         <field name="confirmed_moves">False</field>
         <field name="source_pending_moves">move_line_ids</field>
@@ -303,7 +303,7 @@
     >
         <field name="name">Picking relocation options</field>
         <field name="code">REL</field>
-        <field name="barcode_guided_mode" />
+        <field name="barcode_guided_mode" eval="False" />
         <field name="auto_put_in_pack">False</field>
         <field name="is_manual_qty">False</field>
         <field name="is_manual_confirm">True</field>
@@ -444,7 +444,7 @@
     >
         <field name="name">Inventory options</field>
         <field name="code">INV</field>
-        <field name="barcode_guided_mode" />
+        <field name="barcode_guided_mode" eval="False" />
     </record>
     <record
         id="stock_barcodes_option_location_id_inventory"
@@ -541,7 +541,7 @@
     >
         <field name="name">Operation options</field>
         <field name="code">OPE</field>
-        <field name="barcode_guided_mode" />
+        <field name="barcode_guided_mode" eval="False" />
     </record>
     <record
         id="stock_barcodes_option_location_id_operation"

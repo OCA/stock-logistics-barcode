@@ -5,6 +5,8 @@ import base64
 import re
 from unittest.mock import call, patch
 
+from reportlab.graphics.utils import RenderPMError
+
 from odoo.exceptions import ValidationError
 from odoo.tests.common import tagged
 from odoo.tools.safe_eval import safe_eval
@@ -179,12 +181,17 @@ class TestStockBarcodes(TestCommonStockBarcodes):
                 "barcode": "1597536458",
             }
         )
-        image_base64 = action._generate_barcode()
+        try:
+            image_base64 = action._generate_barcode()
+        except RenderPMError:
+            # reportlab >= 4 needs rlPyCairo or rl_renderPM to render PNG,
+            # which is not installed in every environment (e.g. OCA CI).
+            self.skipTest("No reportlab renderPM backend available")
         self.assertIsInstance(image_base64, bytes, "The result must be a bytes object")
         decoded = base64.b64decode(image_base64)
         self.assertTrue(len(decoded) > 0, "The generated image cannot be empty")
         self.assertTrue(
-            decoded.startswith(b"\x89PNG") or decoded.startswith(b"\xff\xd8"),
+            decoded.startswith((b"\x89PNG", b"\xff\xd8")),
             "The image does not appear to be valid (neither PNG nor JPEG)",
         )
 

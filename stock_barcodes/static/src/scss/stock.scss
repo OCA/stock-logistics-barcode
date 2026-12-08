@@ -352,7 +352,7 @@
                 width: 100%;
             }
 
-            span.fa-barcode {
+            span[data-icon="barcode"] {
                 display: none !important;
             }
         }
@@ -575,8 +575,8 @@ div[name="menu_actions"] {
                         padding-top: 0.2rem !important;
                     }
 
-                    i.fa-pencil,
-                    i.fa-trash {
+                    i[data-icon="edit"],
+                    i[data-icon="delete"].oi-filled {
                         font-size: 1.25rem !important;
                     }
                 }

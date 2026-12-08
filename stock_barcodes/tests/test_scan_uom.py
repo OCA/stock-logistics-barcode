@@ -62,7 +62,7 @@ class ScanUomCommon(TestCommonStockBarcodes):
                     Command.create(
                         {
                             "product_id": product.id,
-                            "product_uom": uom.id,
+                            "uom_id": uom.id,
                             "product_uom_qty": demand,
                             "location_id": source.id,
                             "location_dest_id": destination.id,
@@ -155,9 +155,9 @@ class TestScanUom(ScanUomCommon):
         picking, wizard = self._scan_picking(
             self.product_wo_tracking, 1, self.dozen, incoming=False
         )
-        picking.move_line_ids.write({"product_uom_id": self.dozen.id, "quantity": 1})
+        picking.move_line_ids.write({"uom_id": self.dozen.id, "quantity": 1})
         self.action_barcode_scanned(wizard, self.product_wo_tracking.barcode)
-        self.assertEqual(picking.move_line_ids.product_uom_id, self.unit)
+        self.assertEqual(picking.move_line_ids.uom_id, self.unit)
         self.assertEqual(picking.move_line_ids.qty_picked, 1)
         self.assertEqual(picking.move_ids.qty_picked, 0.08)
         self.assertEqual(picking.move_line_ids.barcode_scan_state, "pending")

@@ -1,8 +1,10 @@
 import {afterEach, expect, test} from "@odoo/hoot";
-import {BarcodeHandlerField} from "@barcodes/barcode_handler_field";
 import {StockBarcodesMainMenu} from "../src/views/actions/stock_barcode_main_menu.esm";
 import {isAllowedBarcodeModel} from "../src/utils/barcodes_models_utils.esm";
-import {isStockBarcodesReader} from "../src/utils/barcode_handler_field.esm";
+import {
+    StockBarcodesBarcodeHandlerField,
+    isStockBarcodesReader,
+} from "../src/utils/barcode_handler_field.esm";
 import {showQuantOperations} from "../src/views/kanban/kanban_quant_operations.esm";
 import {waitVisibleElement} from "../src/utils/wait_visible_elment_helper.esm";
 
@@ -94,9 +96,12 @@ test("barcode reader waits for the record update before scanning", async () => {
         }
     );
 
-    const scan = BarcodeHandlerField.prototype.onBarcodeScanned.call(field, {
-        detail: {barcode: "0123456789012"},
-    });
+    const scan = StockBarcodesBarcodeHandlerField.prototype.onBarcodeScanned.call(
+        field,
+        {
+            detail: {barcode: "0123456789012"},
+        }
+    );
     expect(steps).toEqual([{_barcode_scanned: "0123456789012"}]);
 
     resolveUpdate();
@@ -111,7 +116,7 @@ test("barcode handler keeps the core behaviour outside the scan wizards", async 
         steps.push(values);
     });
 
-    await BarcodeHandlerField.prototype.onBarcodeScanned.call(field, {
+    await StockBarcodesBarcodeHandlerField.prototype.onBarcodeScanned.call(field, {
         detail: {barcode: "0123456789012"},
     });
 

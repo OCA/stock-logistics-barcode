@@ -52,7 +52,7 @@ class TestProductInfo(ScanUomCommon):
                     Command.create(
                         {
                             "product_id": self.product.id,
-                            "product_uom": self.product.uom_id.id,
+                            "uom_id": self.product.uom_id.id,
                             "product_uom_qty": demand,
                             "location_id": source.id,
                             "location_dest_id": destination.id,
@@ -142,7 +142,7 @@ class TestProductInfo(ScanUomCommon):
                     Command.create(
                         {
                             "product_id": self.product.id,
-                            "product_uom": self.product.uom_id.id,
+                            "uom_id": self.product.uom_id.id,
                             "product_uom_qty": 2,
                             "location_id": self.stock_location.id,
                             "location_dest_id": self.stock_location.id,

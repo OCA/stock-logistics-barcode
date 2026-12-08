@@ -1,5 +1,5 @@
 @mixin barcode-decoration() {
-    i.fa-barcode {
+    i[data-icon="barcode"] {
         font-size: 2em !important;
         @include media-breakpoint-down(sm) {
             font-size: 3em !important;
@@ -32,7 +32,7 @@ div.o_kanban_stock_barcodes {
 div.alert.barcode-info {
     background-color: $o-community-color !important;
 
-    span.fa-barcode {
+    span[data-icon="barcode"] {
         margin: 0.5rem 1rem 0 1rem !important;
 
         @include media-breakpoint-down(sm) {
@@ -101,8 +101,8 @@ div[name="move_line_ids"] {
             min-width: 0;
             width: 100%;
 
-            i.fa-pencil,
-            i.fa-trash {
+            i[data-icon="edit"],
+            i[data-icon="delete"].oi-filled {
                 font-size: 3.5em !important;
             }
 
@@ -200,7 +200,7 @@ div[name="move_line_ids"] {
         padding: 0 !important;
         width: 36px !important;
 
-        i.fa-trash {
+        i[data-icon="delete"].oi-filled {
             font-size: 1rem !important;
         }
     }
@@ -228,7 +228,7 @@ div[name="move_line_ids"] {
             min-width: 32px !important;
             width: 32px !important;
 
-            i.fa-trash {
+            i[data-icon="delete"].oi-filled {
                 font-size: 0.95rem !important;
             }
         }
@@ -347,8 +347,8 @@ div[name="pending_move_ids"] {
         padding: 0 !important;
         width: 34px !important;
 
-        i.fa-pencil,
-        i.fa-trash {
+        i[data-icon="edit"],
+        i[data-icon="delete"].oi-filled {
             font-size: 0.85rem !important;
         }
     }
@@ -393,8 +393,8 @@ div[name="pending_move_ids"] {
             min-width: 30px !important;
             width: 32px !important;
 
-            i.fa-pencil,
-            i.fa-trash {
+            i[data-icon="edit"],
+            i[data-icon="delete"].oi-filled {
                 font-size: 0.8rem !important;
             }
         }
@@ -460,8 +460,8 @@ div[name="pending_move_ids"] {
             min-width: 46px !important;
             width: 46px !important;
 
-            i.fa-pencil,
-            i.fa-trash {
+            i[data-icon="edit"],
+            i[data-icon="delete"].oi-filled {
                 font-size: 1rem !important;
             }
         }

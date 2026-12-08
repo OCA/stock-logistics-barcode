@@ -4,7 +4,7 @@ from odoo import fields, models
 
 
 class WizStockBarcodesNewLot(models.TransientModel):
-    _inherit = "barcodes.barcode_events_mixin"
+    _inherit = "stock.barcodes.events.mixin"
     _name = "wiz.stock.barcodes.new.lot"
     _description = "Wizard to create new lot from barcode scanner"
 

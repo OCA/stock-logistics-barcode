@@ -31,7 +31,8 @@
                             <div class="row">
                                 <div class="col">
                                     <span
-                                        class="fa fa-map-marker"
+                                        class="oi"
+                                        data-icon="location_on"
                                         title="Location name"
                                     />
                                     <strong>
@@ -64,7 +65,8 @@
                                         <td>
                                             <span>
                                                 <span
-                                                    class="fa fa-tags"
+                                                    class="oi"
+                                                    data-icon="sell"
                                                     title="Lot S/N"
                                                 />
                                                 <field
@@ -74,7 +76,7 @@
                                             </span>
                                         </td>
                                         <td class="text-end">
-                                            <span class="fa fa-dropbox" />
+                                            <span class="oi" data-icon="oi_dropbox" />
                                             <span>
                                                 <field name="package_id" />
                                                 <t t-if="record.package_id">(<span
@@ -117,7 +119,7 @@
                                     <button
                                         name="action_back_line"
                                         type="object"
-                                        icon="fa-step-backward"
+                                        icon="skip_previous"
                                         title="Previous"
                                         class="btn-sm float-start btn btn-primary"
                                         context="{'wiz_barcode_id': parent.id}"
@@ -128,7 +130,8 @@
                                     <button
                                         name="action_reset_lines"
                                         type="object"
-                                        icon="fa-trash"
+                                        icon="delete"
+                                        icon_class="oi-filled"
                                         title="Clean"
                                         class="btn-sm btn mx-auto d-block btn-warning"
                                         context="{'wiz_barcode_id': parent.id}"
@@ -162,7 +165,7 @@
                                     <button
                                         name="action_next_line"
                                         type="object"
-                                        icon="fa-step-forward"
+                                        icon="skip_next"
                                         title="Next"
                                         class="btn-sm float-end btn btn-primary"
                                         context="{'wiz_barcode_id': parent.id}"
@@ -256,7 +259,8 @@
                                         class="o_stock_barcodes_pending_operation_meta"
                                     >
                                         <span
-                                            class="fa fa-map-marker me-1"
+                                            class="oi me-1"
+                                            data-icon="location_on"
                                             title="Location"
                                         />
                                         <field name="location_id" />
@@ -275,7 +279,8 @@
                                                 t-if="record.show_location_dest.raw_value"
                                             >
                                                 <span
-                                                    class="fa fa-arrow-right me-1"
+                                                    class="oi me-1"
+                                                    data-icon="arrow_forward"
                                                     title="Destination"
                                                 />
                                                 <field name="location_dest_name" />
@@ -284,7 +289,8 @@
                                                 t-if="record.package_id.raw_value or record.result_package_id.raw_value"
                                             >
                                                 <span
-                                                    class="fa fa-dropbox ms-1 me-1"
+                                                    class="oi ms-1 me-1"
+                                                    data-icon="oi_dropbox"
                                                     title="Package"
                                                 />
                                                 <field name="package_id" />
@@ -326,7 +332,8 @@
                                     title="Clean scanned quantity"
                                 >
                                     <i
-                                        class="fa fa-trash"
+                                        class="oi oi-filled"
+                                        data-icon="delete"
                                         title="Clean scanned quantity"
                                     />
                                 </button>
@@ -337,7 +344,8 @@
                                     context="{'wiz_barcode_id': parent.id}"
                                 >
                                     <i
-                                        class="fa fa-pencil"
+                                        class="oi oi-filled"
+                                        data-icon="edit"
                                         title="Edit inventory quantity"
                                     />
                                 </button>

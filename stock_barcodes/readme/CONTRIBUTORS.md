@@ -12,3 +12,5 @@
 - Enric Tobella
 - [Binhex Cloud](https://www.binhex.cloud/):
   - Edilio Escalona Almira
+- [Komit](https://komit-consulting.com):
+  - Duc Truong Dinh Minh

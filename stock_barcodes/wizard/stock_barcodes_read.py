@@ -4,7 +4,6 @@ import logging
 from collections import defaultdict
 
 from odoo import Command, api, fields, models
-from odoo.tools.float_utils import float_compare
 
 _logger = logging.getLogger(__name__)
 
@@ -13,7 +12,7 @@ TYPE_ERROR = ["more_match", "not_found"]
 
 class WizStockBarcodesRead(models.AbstractModel):
     _name = "wiz.stock.barcodes.read"
-    _inherit = "barcodes.barcode_events_mixin"
+    _inherit = "stock.barcodes.events.mixin"
     _description = "Wizard to read barcode"
     # To prevent remove the record wizard until 2 days old
     _transient_max_hours = 48
@@ -306,7 +305,7 @@ class WizStockBarcodesRead(models.AbstractModel):
         return False
 
     def process_barcode_lot_name(self):
-        if self.product_id and self.product_id.tracking != "none":
+        if self.product_id and self.product_id.tracking:
             self.action_lot_scaned_post(self.barcode)
             return True
         return False
@@ -338,7 +337,7 @@ class WizStockBarcodesRead(models.AbstractModel):
                         quant_domain.append(("owner_id", "=", self.owner_id.id))
                     quants = self.env["stock.quant"].search(quant_domain)
                     if (
-                        not self._name == "wiz.stock.barcodes.read.inventory"
+                        self._name != "wiz.stock.barcodes.read.inventory"
                         and not quants
                         and not self.option_group_id.allow_negative_quant
                     ):
@@ -384,7 +383,7 @@ class WizStockBarcodesRead(models.AbstractModel):
         if internal_quants:
             quants = internal_quants
         elif quants:
-            self = self.with_context(ignore_quant_location=True)
+            self = self.with_context(ignore_quant_location=True)  # noqa: PLW0642
             # self._set_message_info("more_match",
             # self.env._("Package located external location"))
         else:
@@ -451,9 +450,12 @@ class WizStockBarcodesRead(models.AbstractModel):
                 self.owner_id = owner
             if not ignore_quant_location:
                 locations = quants.mapped("location_id")
-                if len(locations) == 1:
-                    if not self.location_id and self.option_group_id.code != "IN":
-                        self.location_id = locations
+                if (
+                    len(locations) == 1
+                    and not self.location_id
+                    and self.option_group_id.code != "IN"
+                ):
+                    self.location_id = locations
 
     def process_barcode_packaging_uom_id(self):
         if not self.env.user.has_group("uom.group_uom"):
@@ -479,10 +481,9 @@ class WizStockBarcodesRead(models.AbstractModel):
                 limit=1,
             )
 
-            # Target the scanning user's partner channel: string channels are
+            # Target the scanning user's channel: string channels are
             # broadcast and are not subscribed by the web client anyway.
-            self.env["bus.bus"]._sendone(
-                self.env.user.partner_id,
+            self.env.user._bus_send(
                 "actions_main_menu_barcode",
                 {
                     "action_ok": len(barcode_action) > 0,
@@ -549,7 +550,7 @@ class WizStockBarcodesRead(models.AbstractModel):
                 ]:
                     self._set_focus_on_qty_input("product_qty")
                 if option.field_name in ["lot_id", "lot_name"] and (
-                    self.product_id.tracking == "none"
+                    (self.product_id and not self.product_id.tracking)
                     or self.auto_lot
                     or (self.lot_name and self.create_lot)
                 ):
@@ -617,7 +618,11 @@ class WizStockBarcodesRead(models.AbstractModel):
         return True
 
     def check_lot_condition(self):
-        if self.product_id.tracking != "none" and not self.lot_id and not self.lot_name:
+        if (
+            (not self.product_id or self.product_id.tracking)
+            and not self.lot_id
+            and not self.lot_name
+        ):
             self._set_message_info("info", self.env._("Waiting lot"))
             return False
         return True
@@ -642,18 +647,13 @@ class WizStockBarcodesRead(models.AbstractModel):
         result_ok = self.check_lot_condition()
         if not result_ok:
             return False
-        if (
-            not self.product_qty
-            and not self._name == "wiz.stock.barcodes.read.inventory"
-        ):
+        if not self.product_qty and self._name != "wiz.stock.barcodes.read.inventory":
             self._set_message_info("info", self.env._("Waiting quantities"))
             return False
-        if (
+        return not (
             self.option_group_id.barcode_guided_mode == "guided"
             and not self._check_guided_values()
-        ):
-            return False
-        return True
+        )
 
     def _check_guided_values(self):
         if (
@@ -664,7 +664,7 @@ class WizStockBarcodesRead(models.AbstractModel):
             self.product_qty = 0.0
             return False
         if (
-            self.guided_product_id.tracking != "none"
+            (not self.guided_product_id or self.guided_product_id.tracking)
             and self.lot_id != self.guided_lot_id
             and self.option_group_id.get_option_value("lot_id", "forced")
         ):
@@ -687,10 +687,10 @@ class WizStockBarcodesRead(models.AbstractModel):
     def action_done(self):
         if not self.manual_entry and not self.product_qty and not self.is_manual_qty:
             self.product_qty = 1.0
-        limit_product_qty = float(
+        limit_product_qty = (
             self.env["ir.config_parameter"]
             .sudo()
-            .get_param("stock_barcodes.limit_product_qty", "999999")
+            .get_float("stock_barcodes.limit_product_qty", 999999.0)
         )
         if self.product_qty > limit_product_qty:
             # HACK: Some times users scan a barcode into input element.
@@ -843,7 +843,7 @@ class WizStockBarcodesRead(models.AbstractModel):
         return wizards
 
     def action_manual_quantity(self):
-        action = self.get_formview_action()
+        action = self.get_record_default_action()
         form_view = self.env.ref(
             "stock_barcodes.view_stock_barcodes_read_form_manual_qty"
         )
@@ -852,7 +852,7 @@ class WizStockBarcodesRead(models.AbstractModel):
         return action
 
     def action_reopen_wizard(self):
-        return self.get_formview_action()
+        return self.get_record_default_action()
 
     def _get_location_stock_field(self):
         """Screen location filled when a location is selected in the stock by
@@ -900,14 +900,11 @@ class WizStockBarcodesRead(models.AbstractModel):
         qty_by_location = defaultdict(float)
         for quant in quants:
             qty_by_location[quant.location_id] += quant.quantity
-        rounding = self.product_id.uom_id.rounding
+        uom = self.product_id.uom_id
         return [
             (location, qty_by_location[location])
             for location in self._sort_location_stock(quants)
-            if float_compare(
-                qty_by_location[location], 0.0, precision_rounding=rounding
-            )
-            > 0
+            if uom.compare(qty_by_location[location], 0.0) > 0
         ]
 
     def _prepare_product_info_vals(self, show_product_info=True):
@@ -974,7 +971,8 @@ class WizStockBarcodesRead(models.AbstractModel):
             if not getattr(self, option.field_name, False):
                 if (
                     option.field_name in ["lot_id", "lot_name"]
-                    and self.product_id.tracking == "none"
+                    and self.product_id
+                    and not self.product_id.tracking
                 ):
                     continue
                 self.step = option.step
@@ -1002,7 +1000,7 @@ class WizStockBarcodesRead(models.AbstractModel):
             return False
         record = self.browse(self.ids)
         record.write(self._convert_to_write(self._cache))
-        self = record
+        self = record  # noqa: PLW0642
         no_increase_qty_done, force_create_move = False, False
         context = dict(self.env.context)
         if self._name == "wiz.stock.barcodes.read.picking":

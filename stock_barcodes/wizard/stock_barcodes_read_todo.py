@@ -2,7 +2,6 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
 from odoo import api, fields, models
-from odoo.tools.float_utils import float_compare
 
 
 class WizStockBarcodesReadTodo(models.TransientModel):
@@ -18,7 +17,6 @@ class WizStockBarcodesReadTodo(models.TransientModel):
     partner_id = fields.Many2one(
         comodel_name="res.partner",
         readonly=True,
-        string="Partner",
     )
     state = fields.Selection(
         [("pending", "Pending"), ("done", "Done"), ("done_forced", "Done forced")],
@@ -77,23 +75,19 @@ class WizStockBarcodesReadTodo(models.TransientModel):
         "category); it reads location_dest_id without recomputing putaway.",
     )
 
-    @api.depends("line_ids.quantity", "line_ids.product_uom_id", "uom_id")
+    @api.depends("line_ids.quantity", "line_ids.uom_id", "uom_id")
     def _compute_product_qty_reserved(self):
         for rec in self.filtered(lambda mv: not mv.is_extra_line):
             rec.product_qty_reserved = sum(
-                line.product_uom_id._compute_quantity(
-                    line.quantity, rec.uom_id, round=False
-                )
+                line.uom_id._compute_quantity(line.quantity, rec.uom_id, round=False)
                 for line in rec.line_ids
             )
 
-    @api.depends(
-        "stock_move_ids.product_uom_qty", "stock_move_ids.product_uom", "uom_id"
-    )
+    @api.depends("stock_move_ids.product_uom_qty", "stock_move_ids.uom_id", "uom_id")
     def _compute_product_uom_qty(self):
         for rec in self.filtered(lambda mv: not mv.is_extra_line):
             rec.product_uom_qty = sum(
-                move.product_uom._compute_quantity(
+                move.uom_id._compute_quantity(
                     move.product_uom_qty, rec.uom_id, round=False
                 )
                 for move in rec.stock_move_ids
@@ -134,7 +128,7 @@ class WizStockBarcodesReadTodo(models.TransientModel):
         self.state = "done_forced"
         self.line_ids.barcode_scan_state = "done_forced"
         for sml in self.line_ids:
-            if not sml.product_uom_id.compare(sml.quantity, sml.qty_picked):
+            if not sml.uom_id.compare(sml.quantity, sml.qty_picked):
                 continue
             if sml.move_id.state == "confirmed" and sml.qty_picked:
                 sml.move_id.state = "partially_available"
@@ -178,13 +172,11 @@ class WizStockBarcodesReadTodo(models.TransientModel):
             record = self.wiz_barcode_id.todo_line_ids[self.position_index + 1]
             self.wiz_barcode_id.determine_todo_action(forced_todo_line=record)
 
-    @api.depends("line_ids.qty_picked", "line_ids.product_uom_id", "uom_id")
+    @api.depends("line_ids.qty_picked", "line_ids.uom_id", "uom_id")
     def _compute_qty_done(self):
         for rec in self:
             rec.qty_done = sum(
-                line.product_uom_id._compute_quantity(
-                    line.qty_picked, rec.uom_id, round=False
-                )
+                line.uom_id._compute_quantity(line.qty_picked, rec.uom_id, round=False)
                 for line in rec.line_ids
             )
 
@@ -198,11 +190,7 @@ class WizStockBarcodesReadTodo(models.TransientModel):
     )
     def _compute_state(self):
         for rec in self:
-            if float_compare(
-                rec.qty_done,
-                rec.product_uom_qty,
-                precision_rounding=rec.uom_id.rounding,
-            ) > -1 or (
+            if rec.uom_id.compare(rec.qty_done, rec.product_uom_qty) > -1 or (
                 rec.wiz_barcode_id.option_group_id.source_pending_moves
                 == "move_line_ids"
                 and rec.line_ids
@@ -252,12 +240,12 @@ class WizStockBarcodesReadTodo(models.TransientModel):
     def operation_quantities(self):
         pending_qty = self.qty_done_rest
         for sml in self.line_ids:
-            line_pending_qty = sml.product_uom_id._compute_quantity(
+            line_pending_qty = sml.uom_id._compute_quantity(
                 max(sml.quantity - sml.qty_picked, 0.0), self.uom_id, round=False
             )
             qty = min(pending_qty, line_pending_qty)
             sml.qty_picked += self.uom_id._compute_quantity(
-                qty, sml.product_uom_id, round=False
+                qty, sml.uom_id, round=False
             )
             pending_qty = self.uom_id.round(pending_qty - qty)
             if self.uom_id.compare(pending_qty, 0) <= 0:

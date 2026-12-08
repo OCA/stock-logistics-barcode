@@ -8,9 +8,9 @@
  * - Limpia listeners al desmontar.
  */
 
-import {useEffect} from "@odoo/owl";
 import {patch} from "@web/core/utils/patch";
 import {isVisible} from "@web/core/utils/ui";
+import {useLayoutEffect} from "@web/owl2/utils";
 import {KanbanRecord} from "@web/views/kanban/kanban_record";
 import {isAllowedBarcodeModel} from "../../utils/barcodes_models_utils.esm";
 
@@ -57,7 +57,7 @@ patch(KanbanRecord.prototype, {
         if (!isAllowedBarcodeModel(this.props.record.resModel)) {
             return;
         }
-        useEffect(
+        useLayoutEffect(
             () => {
                 const el = this.rootRef.el;
                 if (!(el instanceof HTMLElement)) {

@@ -15,7 +15,8 @@
                 <div class="mt4">
                     <strong class="d-none d-sm-block">Package</strong>
                     <span
-                        class="fa fa-inbox fa-2x d-sm-none oe_span_small_icon"
+                        class="oi oi-2x d-sm-none oe_span_small_icon"
+                        data-icon="inbox"
                         title="package"
                     />
                     <field
@@ -52,7 +53,7 @@
                         >
                             <field name="product_id" />
                             <field name="inventory_quantity" />
-                            <field name="product_uom_id" />
+                            <field name="uom_id" />
                             <field name="quantity" />
                             <templates>
                                 <t t-name="card">
@@ -78,7 +79,8 @@
                                                     context="{'wiz_barcode_id': parent.id}"
                                                 >
                                                     <i
-                                                        class="fa fa-pencil"
+                                                        class="oi oi-filled"
+                                                        data-icon="edit"
                                                         title="Edit inventory quantity"
                                                     />
                                                 </button>
@@ -110,7 +112,8 @@
                                                 >
                                                     <span class="fw-bold mx-3 w-100">
                                                         <i
-                                                            class="fa fa-cubes"
+                                                            class="oi"
+                                                            data-icon="inventory_2"
                                                             aria-hidden="true"
                                                             title="On hand quantity"
                                                         />
@@ -120,7 +123,8 @@
                                                     </span>
                                                     <span class="fw-bold mx-3 w-100">
                                                         <i
-                                                            class="fa fa-hourglass-half"
+                                                            class="oi"
+                                                            data-icon="hourglass_bottom"
                                                             aria-hidden="true"
                                                             title="Counted quantity"
                                                         />
@@ -132,7 +136,8 @@
                                                     </span>
                                                     <span class="fw-bold mx-3 w-100">
                                                         <i
-                                                            class="fa fa-minus"
+                                                            class="oi"
+                                                            data-icon="remove"
                                                             aria-hidden="true"
                                                             title="Difference quantity"
                                                         />
@@ -150,7 +155,8 @@
                                                     context="{'wiz_barcode_id': parent.id}"
                                                 >
                                                     <i
-                                                        class="fa fa-trash"
+                                                        class="oi oi-filled"
+                                                        data-icon="delete"
                                                         title="Reset inventory quantity"
                                                     />
                                                 </button>
@@ -196,7 +202,8 @@
                     name="action_display_read_quant"
                     type="object"
                     title="Read items"
-                    icon="fa-eye fa-2x"
+                    icon="visibility"
+                    icon_class="oi-2x"
                     invisible="display_read_quant"
                 />
 
@@ -204,7 +211,8 @@
                     name="action_display_read_quant"
                     type="object"
                     title="Read items"
-                    icon="fa-eye-slash fa-2x"
+                    icon="visibility_off"
+                    icon_class="oi-2x"
                     invisible="not display_read_quant"
                 />
             </xpath>
@@ -212,7 +220,8 @@
                 <button
                     name="apply_inventory"
                     type="object"
-                    icon="fa-check fa-2x"
+                    icon="check"
+                    icon_class="oi-2x"
                     class="btn-primary w-100 oe_kanban_action_button btn-sm  d-flex justify-content-center align-items-center fs-1"
                     invisible="display_menu or inventory_quant_ids == False or not display_read_quant"
                     data-hotkey="7"

@@ -1,3 +1,4 @@
+import {useService} from "@web/core/utils/hooks";
 /** @odoo-module **/
 
 /*
@@ -13,10 +14,13 @@
  * OCA-friendly: uses public services/hooks only (no private APIs).
  */
 
+import {BarcodePlugin} from "@barcodes/barcode_plugin";
+import {usePlugin} from "@odoo/owl";
+import {NotificationPlugin} from "@web/core/notifications/notification_plugin";
+import {UIPlugin} from "@web/core/ui/ui_plugin";
+import {useLayoutEffect} from "@web/owl2/utils";
 import {FormController} from "@web/views/form/form_controller";
 import {_t} from "@web/core/l10n/translation";
-import {useService} from "@web/core/utils/hooks";
-import {useEffect} from "@odoo/owl";
 import {scanBarcode} from "@web/core/barcode/barcode_dialog";
 
 export class StockBarcodesFormController extends FormController {
@@ -25,25 +29,17 @@ export class StockBarcodesFormController extends FormController {
         // Needed to hide the odoo's navbar
         this.display = {...this.display, controlPanel: false};
         // Public services (safe across 16/17/18)
-        this.notification = useService("notification");
+        this.notification = usePlugin(NotificationPlugin);
         this.action = useService("action");
-        this.ui = useService("ui");
+        this.ui = usePlugin(UIPlugin);
 
-        // Barcode service is optional (exists if stock_barcode or similar is loaded).
-        // Keep it guarded so the controller works even without that module.
-        this.barcode = null;
-        try {
-            this.barcode = useService("barcode");
-        } catch {
-            // Service not available; fall back gracefully
-            this.barcode = null;
-        }
+        this.barcode = usePlugin(BarcodePlugin);
 
         // Track stop handler for cleanup if barcode service is in use
         this._stopBarcode = null;
 
         // Defensive cleanup on page/tab visibility or component teardown
-        useEffect(
+        useLayoutEffect(
             () => {
                 const onVisibilityChange = () => {
                     if (document.hidden) {

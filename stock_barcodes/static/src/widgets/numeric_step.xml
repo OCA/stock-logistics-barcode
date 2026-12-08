@@ -11,7 +11,7 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
         t-inherit-mode="extension"
     >
         <xpath expr="//input" position="attributes">
-            <attribute name="t-on-focus">_onFocus</attribute>
+            <attribute name="t-on-focus">this._onFocus</attribute>
         </xpath>
     </t>
 </templates>
