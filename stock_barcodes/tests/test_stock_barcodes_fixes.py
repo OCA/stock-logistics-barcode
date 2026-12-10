@@ -120,3 +120,19 @@ class TestStockBarcodesFixes(TestCommonStockBarcodes):
         wiz.product_qty = 5.0
         self.assertFalse(wiz._process_stock_move_line())
         self.assertEqual(wiz.message_type, "more_match")
+
+    def test_packaging_empty_barcode(self):
+        # Keep a single packaging without barcode, otherwise the lookup fails
+        # anyway because of the multiple matches
+        self.env["product.packaging"].search([("barcode", "=", False)]).unlink()
+        self.env["product.packaging"].create(
+            {
+                "name": "Packaging without barcode",
+                "product_id": self.product_wo_tracking.id,
+                "qty": 5.0,
+            }
+        )
+        wiz_scan = self.wiz_scan.with_user(self.user_test_packing)
+        self.wiz_scan.barcode = False
+        self.assertFalse(wiz_scan.process_barcode_packaging_id())
+        self.assertFalse(self.wiz_scan.packaging_id)

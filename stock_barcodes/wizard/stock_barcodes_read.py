@@ -391,6 +391,9 @@ class WizStockBarcodesRead(models.AbstractModel):
                         self.location_id = locations
 
     def process_barcode_packaging_id(self):
+        # An empty barcode would match every packaging without barcode
+        if not self.barcode:
+            return False
         domain = self._barcode_domain(self.barcode)
         if self.env.user.has_group("product.group_stock_packaging"):
             domain.append(("product_id", "!=", False))
