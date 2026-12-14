@@ -6,18 +6,21 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_candidate_picking__state
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read_picking__picking_state
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read_todo__picking_state
+#, fuzzy
 msgid ""
 " * Draft: The transfer is not confirmed yet. Reservation doesn't apply.\n"
 " * Waiting another operation: This transfer is waiting for another operation before being ready.\n"
@@ -30,22 +33,39 @@ msgid ""
 " * Done: The transfer has been processed.\n"
 " * Cancelled: The transfer has been cancelled."
 msgstr ""
+" * Borrador: O traslado aínda non foi confirmado. Non se aplican reservas.\n"
+" * Á espera doutra operación: O traslado espera outra operación antes de "
+"estar preparado.\n"
+" * En espera: O traslado está á espera da dispoñibilidade dalgúns produtos.\n"
+"(a) A política de envío é \"Canto antes\": non se puido reservar ningún "
+"produto.\n"
+"(b) A política de envío é \"Cando todos os produtos estean listos\": non "
+"todos os produtos se poden reservar.\n"
+" * Listo: O traslado está listo para ser procesado.\n"
+"(a) A política de envío é \"Canto antes\": polo menos un produto foi "
+"reservado.\n"
+"(b) A política de envío é \"Cando todos os produtos estean listos\": todos "
+"os produtos foron reservados.\n"
+" * Feito: o traslado foi procesado.\n"
+" * Cancelado: o traslado foi cancelado."
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/models/stock_barcodes_action.py:0
-#, python-format
+#, fuzzy, python-format
 msgid " Barcode has already been assigned to the action(s): {}."
-msgstr ""
+msgstr " O código de barras xa está asignado ás accións: {}."
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/models/stock_barcodes_action.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 " The barcode {} is not correct.Use numbers, letters and dashes, without "
 "spaces.E.g. 15753, BC-5789,er-56 "
 msgstr ""
+" O código de barras {} non é correcto. Use números, letras e guións, sen "
+"espazos. Por exemplo: 15753, BC-5789, er-56 "
 
 #. module: stock_barcodes
 #. odoo-python
@@ -56,241 +76,323 @@ msgstr ""
 
 #. module: stock_barcodes
 #: model:ir.actions.report,print_report_name:stock_barcodes.action_report_barcode_actions
+#, fuzzy
 msgid "'Barcodes - %s' % (object.name)"
-msgstr ""
+msgstr "'Códigos de barras - %s' % (object.name)"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_new_lot
+#, fuzzy
 msgid "1 - Scan or input product barcode"
-msgstr ""
+msgstr "1 - Escanee ou introduza o código de barras do produto"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_new_lot
+#, fuzzy
 msgid "2 - Scan or input product lot barcode"
-msgstr ""
+msgstr "2 - Escanee ou introduza o código de barras do lote"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.stock_picking_type_kanban
+#, fuzzy
 msgid "<i class=\"fa fa-barcode fa-2x\" title=\"Start barcode interface\"/>"
 msgstr ""
+"<i class=\"fa fa-barcode fa-2x\" title=\"Iniciar a interface de código de "
+"barras\"/>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_inventory_form
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_picking_form
+#, fuzzy
 msgid "<i class=\"fa fa-pencil\" title=\"Edit inventory quantity\"/>"
-msgstr ""
+msgstr "<i class=\"fa fa-pencil\" title=\"Editar cantidade de inventario\"/>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.stock_picking_type_kanban
+#, fuzzy
 msgid ""
 "<i class=\"fa fa-plus\" title=\"Scan new picking \"/>\n"
 "                        <small>New</small>"
 msgstr ""
+"<i class=\"fa fa-plus\" title=\"Escanear novo albará\"/>\n"
+"                        <small>Novo</small>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_picking_form
+#, fuzzy
 msgid "<i class=\"fa fa-trash\" title=\"Remove\"/>"
-msgstr ""
+msgstr "<i class=\"fa fa-trash\" title=\"Eliminar\"/>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_inventory_form
+#, fuzzy
 msgid "<i class=\"fa fa-trash\" title=\"Reset inventory quantity\"/>"
 msgstr ""
+"<i class=\"fa fa-trash\" title=\"Restablecer cantidade de inventario\"/>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid ""
 "<span attrs=\"{'invisible': [('result_package_id', '=', False)]}\">-&gt;\n"
 "                                    </span>"
 msgstr ""
+"<span attrs=\"{'invisible': [('result_package_id', '=', False)]}\">-&gt;\n"
+"                                    </span>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_inventory_form
+#, fuzzy
 msgid ""
 "<span class=\"d-none d-lg-block\">Apply</span>\n"
 "                    (<span class=\"count_apply_inventory\"/>)"
 msgstr ""
+"<span class=\"d-none d-lg-block\">Aplicar</span>\n"
+"                    (<span class=\"count_apply_inventory\"/>)"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_picking_form
+#, fuzzy
 msgid "<span class=\"d-none d-lg-block\">Put in back</span>"
-msgstr ""
+msgstr "<span class=\"d-none d-lg-block\">Devolver</span>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_picking_form
+#, fuzzy
 msgid "<span class=\"d-none d-lg-block\">Validate</span>"
-msgstr ""
+msgstr "<span class=\"d-none d-lg-block\">Validar</span>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_picking_form
+#, fuzzy
 msgid ""
 "<span class=\"fa fa-6x mb-4 fa-exclamation-triangle\"/>\n"
 "                    <span class=\"fa fa-2x fa-exclamation-triangle\">\n"
 "                        This picking is already done\n"
 "                    </span>"
 msgstr ""
+"<span class=\"fa fa-6x mb-4 fa-exclamation-triangle\"/>\n"
+"                    <span class=\"fa fa-2x fa-exclamation-triangle\">\n"
+"                        Este albará xa está realizado\n"
+"                    </span>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_packaging_form
+#, fuzzy
 msgid ""
 "<span class=\"fa fa-archive d-sm-none oe_span_small_icon\" title=\"Source "
 "Location\" attrs=\"{'invisible': [('product_packaging_ids', '=', [])]}\"/>"
 msgstr ""
+"<span class=\"fa fa-archive d-sm-none oe_span_small_icon\" "
+"title=\"Localización de orixe\" attrs=\"{'invisible': ["
+"('product_packaging_ids', '=', [])]}\"/>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid "<span class=\"fa fa-barcode fa-2x mt-2 mx-3\" title=\"Barcode\"/>"
 msgstr ""
+"<span class=\"fa fa-barcode fa-2x mt-2 mx-3\" title=\"Código de barras\"/>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_todo_kanban
+#, fuzzy
 msgid "<span class=\"fa fa-map-marker\" title=\"Location name\"/>"
-msgstr ""
+msgstr "<span class=\"fa fa-map-marker\" title=\"Nome da localización\"/>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_todo_kanban
+#, fuzzy
 msgid "<span class=\"fa fa-tags\" title=\"Lot S/N\"/>"
-msgstr ""
+msgstr "<span class=\"fa fa-tags\" title=\"Lote N/S\"/>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid "<span class=\"fs-1 d-none d-lg-block\">Clean Values</span>"
-msgstr ""
+msgstr "<span class=\"fs-1 d-none d-lg-block\">Limpar valores</span>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid "<span class=\"fs-1 d-none d-lg-block\">Confirm</span>"
-msgstr ""
+msgstr "<span class=\"fs-1 d-none d-lg-block\">Confirmar</span>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid "<span class=\"fs-1 d-none d-lg-block\">Product</span>"
-msgstr ""
+msgstr "<span class=\"fs-1 d-none d-lg-block\">Produto</span>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_picking_form
+#, fuzzy
 msgid "<span class=\"o_stat_text\">Scan barcodes</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">Ler código de barras</span>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_picking_form
+#, fuzzy
 msgid ""
 "<strong class=\" d-none d-sm-block\">Dest. Location</strong>\n"
 "                    <span class=\"fa fa-2x fa-share text-center d-sm-none oe_span_small_icon\" title=\"Destination Location\"/>"
 msgstr ""
+"<strong class=\" d-none d-sm-block\">Localización de destino</strong>\n"
+"                    <span class=\"fa fa-2x fa-share text-center d-sm-none "
+"oe_span_small_icon\" title=\"Localización de destino\"/>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid ""
 "<strong class=\" d-none d-sm-block\">Source Location\n"
 "                                    </strong>\n"
 "                                    <span class=\"fa fa-map-marker fa-2x d-sm-none oe_span_small_icon\" title=\"Source Location\"/>"
 msgstr ""
+"<strong class=\" d-none d-sm-block\">Localización de orixe\n"
+"                                    </strong>\n"
+"                                    <span class=\"fa fa-map-marker fa-2x d-"
+"sm-none oe_span_small_icon\" title=\"Localización de orixe\"/>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid ""
 "<strong class=\"d-none d-sm-block\">Lot S/N</strong>\n"
 "                                    <span class=\"fa fa-tags fa-2x d-sm-none oe_span_small_icon\" title=\"Lot S/N\"/>"
 msgstr ""
+"<strong class=\"d-none d-sm-block\">Lote N/S</strong>\n"
+"                                    <span class=\"fa fa-tags fa-2x d-sm-none "
+"oe_span_small_icon\" title=\"Lote N/S\"/>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_inventory_form
+#, fuzzy
 msgid ""
 "<strong class=\"d-none d-sm-block\">Package</strong>\n"
 "                    <span class=\"fa fa-inbox fa-2x d-sm-none oe_span_small_icon\" title=\"package\"/>"
 msgstr ""
+"<strong class=\"d-none d-sm-block\">Paquete</strong>\n"
+"                    <span class=\"fa fa-inbox fa-2x d-sm-none "
+"oe_span_small_icon\" title=\"paquete\"/>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid ""
 "<strong class=\"d-none d-sm-block\">Product</strong>\n"
 "                                    <span class=\"fa fa-th-list fa-2x d-sm-none oe_span_small_icon\" title=\"Product\"/>"
 msgstr ""
+"<strong class=\"d-none d-sm-block\">Produto</strong>\n"
+"                                    <span class=\"fa fa-th-list fa-2x d-sm-"
+"none oe_span_small_icon\" title=\"Produto\"/>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid ""
 "<strong class=\"d-none d-sm-block\">Source Package -&gt; Result Package\n"
 "                                    </strong>\n"
 "                                    <span class=\"fa fa-cubes d-sm-none oe_span_small_icon\" title=\"Source Package to Result Package\"/>"
 msgstr ""
+"<strong class=\"d-none d-sm-block\">Paquete de orixe -&gt; Paquete "
+"resultante\n"
+"                                    </strong>\n"
+"                                    <span class=\"fa fa-cubes d-sm-none "
+"oe_span_small_icon\" title=\"Paquete de orixe a paquete resultante\"/>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid ""
 "<strong class=\"d-none d-sm-block\">Total Qty</strong>\n"
 "                                    <span class=\"fa fa-hashtag d-sm-none oe_span_small_icon\" title=\"Total Quantity\"/>"
 msgstr ""
+"<strong class=\"d-none d-sm-block\">Cdad. total</strong>\n"
+"                                    <span class=\"fa fa-hashtag d-sm-none "
+"oe_span_small_icon\" title=\"Cantidade total\"/>"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid "ADD PRODUCT"
-msgstr ""
+msgstr "ENGADIR PRODUTO"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__accumulate_read_quantity
+#, fuzzy
 msgid "Accumulate Read Quantity"
-msgstr ""
+msgstr "Acumular cantidade lida"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__action_ids
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__action_ids
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__action_ids
+#, fuzzy
 msgid "Action"
-msgstr ""
+msgstr "Acción"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_action__action_window_id
+#, fuzzy
 msgid "Action window"
-msgstr ""
+msgstr "Ventá de acción"
 
 #. module: stock_barcodes
 #: model:ir.model,name:stock_barcodes.model_stock_barcodes_action
+#, fuzzy
 msgid "Actions for barcode interface"
-msgstr ""
+msgstr "Accións para a interface de código de barras"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_action__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__allow_negative_quant
+#, fuzzy
 msgid "Allow Negative Quant"
-msgstr ""
+msgstr "Permitir quants negativos"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__create_lot
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__create_lot
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__create_lot
+#, fuzzy
 msgid "Allow create lot"
-msgstr ""
+msgstr "Permitir crear lote"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_picking_form
+#, fuzzy
 msgid "Are you sure to validate the picking ?"
-msgstr ""
+msgstr "Está seguro de que quere validar o albará?"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_picking_form
+#, fuzzy
 msgid "Assign Serial Numbers"
-msgstr ""
+msgstr "Asignar números de serie"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__auto_put_in_pack
+#, fuzzy
 msgid "Auto put in pack"
-msgstr ""
+msgstr "Poñer en paquete automaticamente"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_stock_barcodes_option_group__auto_put_in_pack
+#, fuzzy
 msgid "Auto put in pack before picking validation"
-msgstr ""
+msgstr "Pór no paquete automaticamente antes da validación do albará"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_move__barcode_backorder_action
+#, fuzzy
 msgid "Backorder action"
-msgstr ""
+msgstr "Acción de entrega pendente"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_action__barcode
@@ -298,31 +400,37 @@ msgstr ""
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__barcode
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__barcode
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.stock_location_form_inherit
+#, fuzzy
 msgid "Barcode"
-msgstr ""
+msgstr "Código de barras"
 
 #. module: stock_barcodes
 #: model:ir.model,name:stock_barcodes.model_barcodes_barcode_events_mixin
+#, fuzzy
 msgid "Barcode Event Mixin"
-msgstr ""
+msgstr "Mixin de eventos de código de barras"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_picking_type__barcode_option_group_id
+#, fuzzy
 msgid "Barcode Option Group"
-msgstr ""
+msgstr "Grupo de opcións de código de barras"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/models/stock_picking.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Barcode Option Group is not configured on Operation Type '%(pick_type)s'."
 msgstr ""
+"O grupo de opcións de código de barras non está configurado no tipo de "
+"operación '%(pick_type)s'."
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_pickingtype_filter
+#, fuzzy
 msgid "Barcode Options"
-msgstr ""
+msgstr "Opcións de código de barras"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_quant___barcode_scanned
@@ -330,73 +438,79 @@ msgstr ""
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read___barcode_scanned
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory___barcode_scanned
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking___barcode_scanned
+#, fuzzy
 msgid "Barcode Scanned"
-msgstr ""
+msgstr "Código de barras escaneado"
 
 #. module: stock_barcodes
 #. odoo-javascript
 #: code:addons/stock_barcodes/static/src/views/actions/stock_barcode_main_menu.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Barcode Scanner"
-msgstr ""
+msgstr "Lector de códigos de barras"
 
 #. module: stock_barcodes
 #: model:ir.ui.menu,name:stock_barcodes.menu_action_stock_barcodes
+#, fuzzy
 msgid "Barcode actions"
-msgstr ""
+msgstr "Accións de código de barras"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_action__barcode_image
+#, fuzzy
 msgid "Barcode image"
-msgstr ""
+msgstr "Imaxe do código de barras"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Barcode not found"
-msgstr ""
+msgstr "Código de barras non atopado"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Barcode not found or field already filled"
-msgstr ""
+msgstr "Código de barras non atopado ou campo xa cuberto"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Barcode not found with this screen values"
-msgstr ""
+msgstr "Código de barras non atopado con eses valores na pantalla"
 
 #. module: stock_barcodes
 #: model:ir.ui.menu,name:stock_barcodes.menu_action_stock_barcodes_option_group
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_option_group_form
+#, fuzzy
 msgid "Barcode options"
-msgstr ""
+msgstr "Opcións de código de barras"
 
 #. module: stock_barcodes
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__wiz_stock_barcodes_read__message_type__success
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__wiz_stock_barcodes_read_inventory__message_type__success
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__wiz_stock_barcodes_read_picking__message_type__success
+#, fuzzy
 msgid "Barcode read correctly"
-msgstr ""
+msgstr "Código de barras lido correctamente"
 
 #. module: stock_barcodes
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__wiz_stock_barcodes_read__message_type__info
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__wiz_stock_barcodes_read_inventory__message_type__info
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__wiz_stock_barcodes_read_picking__message_type__info
+#, fuzzy
 msgid "Barcode read with additional info"
-msgstr ""
+msgstr "Código de barras lido con información adicional"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read_picking.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Barcode reader"
-msgstr ""
+msgstr "Escáner"
 
 #. module: stock_barcodes
 #: model:ir.actions.act_window,name:stock_barcodes.action_stock_barcodes_action_kanban
@@ -404,185 +518,218 @@ msgstr ""
 #: model:ir.ui.menu,name:stock_barcodes.stock_barcodes_root
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_picking_type_form
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid "Barcodes"
-msgstr ""
+msgstr "Códigos de barras"
 
 #. module: stock_barcodes
 #: model:ir.actions.report,name:stock_barcodes.action_report_barcode_actions
+#, fuzzy
 msgid "Barcodes (PDF)"
-msgstr ""
+msgstr "Códigos de barras (PDF)"
 
 #. module: stock_barcodes
 #: model:ir.actions.act_window,name:stock_barcodes.action_stock_barcodes_read
 #: model:ir.actions.act_window,name:stock_barcodes.action_stock_barcodes_read_inventory
 #: model:ir.actions.act_window,name:stock_barcodes.action_stock_barcodes_read_picking
+#, fuzzy
 msgid "Barcodes Read"
-msgstr ""
+msgstr "Lector de códigos de barras"
 
 #. module: stock_barcodes
 #: model:ir.actions.act_window,name:stock_barcodes.action_stock_barcodes
 #: model:ir.actions.act_window,name:stock_barcodes.action_stock_barcodes_action
+#, fuzzy
 msgid "Barcodes actions"
-msgstr ""
+msgstr "Accións de código de barras"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form_manual_qty
+#, fuzzy
 msgid "Barcodes manual quantities"
-msgstr ""
+msgstr "Cantidades manuais de códigos de barras"
 
 #. module: stock_barcodes
 #: model:ir.actions.act_window,name:stock_barcodes.action_stock_barcodes_menu
+#, fuzzy
 msgid "Barcodes menu"
-msgstr ""
+msgstr "Menú de códigos de barras"
 
 #. module: stock_barcodes
 #: model:ir.actions.act_window,name:stock_barcodes.action_stock_barcodes_option
+#, fuzzy
 msgid "Barcodes options"
-msgstr ""
+msgstr "Opcións de códigos de barras"
 
 #. module: stock_barcodes
 #: model:ir.actions.act_window,name:stock_barcodes.action_stock_barcodes_option_group
+#, fuzzy
 msgid "Barcodes options groups"
-msgstr ""
+msgstr "Grupo de opcións de códigos de barras"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_option_group_form
+#, fuzzy
 msgid "Behavior settings"
-msgstr ""
+msgstr "Axustes de comportamento"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_new_lot
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_candidate_picking__name
+#, fuzzy
 msgid "Candidate Picking"
-msgstr ""
+msgstr "Albarás candidatos"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__candidate_picking_ids
+#, fuzzy
 msgid "Candidate pickings"
-msgstr ""
+msgstr "Albarás candidatos"
 
 #. module: stock_barcodes
 #: model:ir.model,name:stock_barcodes.model_wiz_candidate_picking
+#, fuzzy
 msgid "Candidate pickings for barcode interface"
-msgstr ""
+msgstr "Albarás candidatos para o lector de códigos de barras"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__candidate_picking_id
+#, fuzzy
 msgid "Candidate stock picking"
-msgstr ""
+msgstr "Albará candidato"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_todo_kanban
+#, fuzzy
 msgid "Clean"
-msgstr ""
+msgstr "Limpo"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option__clean_after_done
+#, fuzzy
 msgid "Clean After Done"
-msgstr ""
+msgstr "Limpar despois de rematar"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid "Clean Values"
-msgstr ""
+msgstr "Limpar valores"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid "Clean lot"
-msgstr ""
+msgstr "Limpar lote"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid "Clean package info"
-msgstr ""
+msgstr "Limpar información de paquetes"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid "Clean product"
-msgstr ""
+msgstr "Limpar produto"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read_picking.py:0
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read_picking.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Click on picking pushpin to lock it"
-msgstr ""
+msgstr "Prema na chincheta do albará para bloquealo"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__code
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_pickingtype_filter
+#, fuzzy
 msgid "Code"
-msgstr ""
+msgstr "Código"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_new_lot
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid "Confirm"
-msgstr ""
+msgstr "Confirmar"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__confirmed_moves
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__confirmed_moves
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__confirmed_moves
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__confirmed_moves
+#, fuzzy
 msgid "Confirmed moves"
-msgstr ""
+msgstr "Movementos confirmados"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__partner_id
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_action__context
+#, fuzzy
 msgid "Context"
-msgstr ""
+msgstr "Contexto"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_action__count_elements
+#, fuzzy
 msgid "Count Elements"
-msgstr ""
+msgstr "Nº de elementos"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__count_inventory_quants
+#, fuzzy
 msgid "Count Inventory Quants"
-msgstr ""
+msgstr "Contar rexistros de existencias"
 
 #. module: stock_barcodes
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__stock_move__barcode_backorder_action__create_backorder
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_todo_kanban
+#, fuzzy
 msgid "Create Backorder"
-msgstr ""
+msgstr "Crear entrega pendente"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid "Create lot"
-msgstr ""
+msgstr "Crear lote"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__create_lot
+#, fuzzy
 msgid "Create lots if not match"
-msgstr ""
+msgstr "Crear lotes se non coinciden"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid "Create new lot"
-msgstr ""
+msgstr "Crear novo lote"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid "Create new package"
-msgstr ""
+msgstr "Crear un novo paquete"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_report_stock_barcodes_report_barcode_actions__create_uid
@@ -594,8 +741,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__create_uid
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__create_uid
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_report_stock_barcodes_report_barcode_actions__create_date
@@ -607,65 +755,76 @@ msgstr ""
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__create_date
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__create_date
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_candidate_picking__date
+#, fuzzy
 msgid "Creation Date"
-msgstr ""
+msgstr "Data de creación"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_candidate_picking__date
+#, fuzzy
 msgid "Creation Date, usually the time of the order"
-msgstr ""
+msgstr "Data de creación, habitualmente a do pedido"
 
 #. module: stock_barcodes
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__wiz_stock_barcodes_read_picking__picking_type_code__outgoing
+#, fuzzy
 msgid "Customers"
-msgstr ""
+msgstr "Clientes"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_stock_barcodes_option_group__manual_entry
+#, fuzzy
 msgid "Default value when open scan interface"
-msgstr ""
+msgstr "Valor predeterminado ao abrir a interface de escaneo"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_candidate_picking__product_uom_qty
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__product_uom_qty
+#, fuzzy
 msgid "Demand"
-msgstr ""
+msgstr "Demanda"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__location_dest_name
+#, fuzzy
 msgid "Destinatino Name"
-msgstr ""
+msgstr "Nome de destino"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__picking_location_dest_id
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__stock_barcodes_option_group__location_field_to_sort__location_dest_id
+#, fuzzy
 msgid "Destination Location"
-msgstr ""
+msgstr "Localización de destino"
 
 #. module: stock_barcodes
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__stock_barcodes_option_group__source_pending_moves__move_line_ids
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_picking_form
+#, fuzzy
 msgid "Detailed operations"
-msgstr ""
+msgstr "Operacións detalladas"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__display_assign_serial
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__display_assign_serial
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__display_assign_serial
+#, fuzzy
 msgid "Display Assign Serial"
-msgstr ""
+msgstr "Mostrar asignación de serie"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__display_menu
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__display_menu
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__display_menu
+#, fuzzy
 msgid "Display Menu"
-msgstr ""
+msgstr "Mostrar menú"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_report_stock_barcodes_report_barcode_actions__display_name
@@ -677,143 +836,165 @@ msgstr ""
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__display_name
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__display_name
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__display_notification
+#, fuzzy
 msgid "Display Odoo notifications"
-msgstr ""
+msgstr "Mostrar notificacións de Odoo"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__no_increase_qty_done
+#, fuzzy
 msgid "Do not increase qty done on each scan"
-msgstr ""
+msgstr "Non aumentar a cantidade feita en cada escaneo"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_candidate_picking__product_qty_done
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__qty_done
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__stock_move_line__barcode_scan_state__done
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__wiz_stock_barcodes_read_todo__state__done
+#, fuzzy
 msgid "Done"
-msgstr ""
+msgstr "Feito"
 
 #. module: stock_barcodes
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__stock_move_line__barcode_scan_state__done_forced
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__wiz_stock_barcodes_read_todo__state__done_forced
+#, fuzzy
 msgid "Done forced"
-msgstr ""
+msgstr "Forzar feito"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Empty field"
-msgstr ""
+msgstr "Campo baleiro"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__enable_add_product
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__enable_add_product
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__enable_add_product
+#, fuzzy
 msgid "Enable Add Product"
-msgstr ""
+msgstr "Permitir engadir produtos"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read__product_tracking
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read_inventory__product_tracking
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read_picking__product_tracking
+#, fuzzy
 msgid "Ensure the traceability of a storable product in your warehouse."
-msgstr ""
+msgstr "Asegure a trazabilidade dun produto almacenable no seu almacén."
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read__manual_entry
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read_inventory__manual_entry
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read_picking__manual_entry
+#, fuzzy
 msgid "Entry manual data"
-msgstr ""
+msgstr "Entrada manual de datos"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option__field_name
+#, fuzzy
 msgid "Field Name"
-msgstr ""
+msgstr "Nome de campo"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__fill_fields_from_lot
+#, fuzzy
 msgid "Fill Fields From Lot"
-msgstr ""
+msgstr "Encher campos desde o lote"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option__filled_default
+#, fuzzy
 msgid "Filled Default"
-msgstr ""
+msgstr "Enchemento automático"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid "Force done"
-msgstr ""
+msgstr "Forzar terminación"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option__forced
+#, fuzzy
 msgid "Forced"
-msgstr ""
+msgstr "Forzado"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__forced_todo_key
+#, fuzzy
 msgid "Forced Todo Key"
-msgstr ""
+msgstr "Chave de pendente forzado"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__auto_lot
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__auto_lot
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__auto_lot
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__auto_lot
+#, fuzzy
 msgid "Get lots automatically"
-msgstr ""
+msgstr "Obter lotes automaticamente"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read__product_packaging_ids
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read_inventory__product_packaging_ids
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read_picking__product_packaging_ids
+#, fuzzy
 msgid "Gives the different ways to package the same product."
-msgstr ""
+msgstr "Proporciona as diferentes formas de empaquetar o mesmo produto."
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__group_key_for_todo_records
+#, fuzzy
 msgid "Group Key For Todo Records"
-msgstr ""
+msgstr "Agrupación para rexistros a realizar"
 
 #. module: stock_barcodes
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__stock_barcodes_option_group__barcode_guided_mode__guided
+#, fuzzy
 msgid "Guided"
-msgstr ""
+msgstr "Guiado"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__guided_location_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__guided_location_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__guided_location_id
+#, fuzzy
 msgid "Guided Location"
-msgstr ""
+msgstr "Localización guiada"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__guided_location_dest_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__guided_location_dest_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__guided_location_dest_id
+#, fuzzy
 msgid "Guided Location Dest"
-msgstr ""
+msgstr "Localización destino guiada"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__guided_lot_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__guided_lot_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__guided_lot_id
+#, fuzzy
 msgid "Guided Lot"
-msgstr ""
+msgstr "Lote guiado"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__guided_product_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__guided_product_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__guided_product_id
+#, fuzzy
 msgid "Guided Product"
-msgstr ""
+msgstr "Produto guiado"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_report_stock_barcodes_report_barcode_actions__id
@@ -825,203 +1006,248 @@ msgstr ""
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_action__icon_class
+#, fuzzy
 msgid "Icon Class"
-msgstr ""
+msgstr "Clase da icona"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_stock_barcodes_option_group__accumulate_read_quantity
+#, fuzzy
 msgid ""
 "If checked quantity will be accumulated to the existing record instead of "
 "overwrite it with the new quantity value"
 msgstr ""
+"Se está marcado, a cantidade acumularase ao rexistro existente en vez de "
+"sobrescribilo co novo valor de cantidade"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_stock_barcodes_option_group__auto_lot
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read__auto_lot
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read_inventory__auto_lot
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read_picking__auto_lot
+#, fuzzy
 msgid ""
 "If checked the lot will be set automatically with the same removal startegy"
 msgstr ""
+"Se está marcado, o lote estabelecerase automaticamente segundo a estratexia "
+"de retirada"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_stock_barcodes_option_group__create_lot
+#, fuzzy
 msgid ""
 "If checked the lot will created automatically with the scanned barcode if "
 "not exists "
-msgstr ""
+msgstr "Se está marcado, o lote crearase automaticamente se non existe "
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_stock_barcodes_option_group__show_detailed_operations
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read_picking__show_detailed_operations
+#, fuzzy
 msgid "If checked the picking detailed operations are displayed"
-msgstr ""
+msgstr "Se está marcado, móstranse as operacións detalladas do albará"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_stock_barcodes_option_group__keep_screen_values
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read_picking__keep_screen_values
+#, fuzzy
 msgid ""
 "If checked the wizard values are kept until the pending move is completed"
 msgstr ""
+"Se está marcado, os valores do asistente mantéñense ata que se complete o "
+"movemento pendente"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_stock_barcodes_option_group__fill_fields_from_lot
+#, fuzzy
 msgid ""
 "If checked, the fields in the interface will be filled from the scanned lot"
 msgstr ""
+"Se está marcado, os campos da interface encheranse a partir do lote escaneado"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_stock_barcodes_option_group__is_manual_qty
+#, fuzzy
 msgid ""
 "If it is checked, it always shows the product quantity field in edit mode"
 msgstr ""
+"Se está marcado, amosa sempre o campo de cantidade de produto en modo de "
+"edición"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_stock_barcodes_option_group__allow_negative_quant
+#, fuzzy
 msgid ""
 "If it is checked, it will allow the creation of movements that generate "
 "negative stock"
 msgstr ""
+"Se está marcado, permitirá crear movementos que xeren existencias negativas"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_stock_barcodes_option_group__ignore_quant_location
+#, fuzzy
 msgid ""
 "If it is checked, quant location will be ignored when reading lot/package"
 msgstr ""
+"Se está marcado, ignorarase a localización do quant ao ler o lote/paquete"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_stock_barcodes_option_group__is_manual_confirm
+#, fuzzy
 msgid "If it is marked, the movement must always be confirmed from a button"
-msgstr ""
+msgstr "Se está marcado, sempre hai que confirmar o movemento desde un botón"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid "If locked keep result package"
-msgstr ""
+msgstr "Se está bloqueado, mantense o paquete resultante"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__ignore_quant_location
+#, fuzzy
 msgid "Ignore Quant Location"
-msgstr ""
+msgstr "Ignorar a localización de existencias"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__ignore_filled_fields
+#, fuzzy
 msgid "Ignore filled fields"
-msgstr ""
+msgstr "Ignorar campos enchidos"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_todo_kanban
+#, fuzzy
 msgid "Ignore rest"
-msgstr ""
+msgstr "Ignorar o resto"
 
 #. module: stock_barcodes
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__wiz_stock_barcodes_read__message_type__info_page
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__wiz_stock_barcodes_read_inventory__message_type__info_page
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__wiz_stock_barcodes_read_picking__message_type__info_page
+#, fuzzy
 msgid "Info page"
-msgstr ""
+msgstr "Páxina de información"
 
 #. module: stock_barcodes
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__wiz_stock_barcodes_read_picking__picking_type_code__internal
+#, fuzzy
 msgid "Internal"
-msgstr ""
+msgstr "Interno"
 
 #. module: stock_barcodes
 #: model:stock.barcodes.action,name:stock_barcodes.stock_barcodes_action_inventory
+#, fuzzy
 msgid "Inventory"
-msgstr ""
+msgstr "Inventario"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__inventory_quant_ids
+#, fuzzy
 msgid "Inventory Quant"
-msgstr ""
+msgstr "Quant de inventario"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read_inventory.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Inventory line with more than one unit in serial tracked product"
 msgstr ""
+"Liña de inventario con máis dunha unidade dun produto con número de serie"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__inventory_product_qty
+#, fuzzy
 msgid "Inventory quantities"
-msgstr ""
+msgstr "Cantidade inventariada"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_inventory_form
+#, fuzzy
 msgid "Inventory quants"
-msgstr ""
+msgstr "Quants de inventario"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__todo_line_is_extra_line
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__is_extra_line
+#, fuzzy
 msgid "Is Extra Line"
-msgstr ""
+msgstr "É liña extra"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__is_manual_confirm
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__is_manual_confirm
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__is_manual_confirm
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__is_manual_confirm
+#, fuzzy
 msgid "Is Manual Confirm"
-msgstr ""
+msgstr "Confirmación manual"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__is_manual_qty
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__is_manual_qty
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__is_manual_qty
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__is_manual_qty
+#, fuzzy
 msgid "Is Manual Qty"
-msgstr ""
+msgstr "Cantidade manual"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_candidate_picking__is_pending
+#, fuzzy
 msgid "Is Pending"
-msgstr ""
+msgstr "Pendente"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__is_stock_move_line_origin
+#, fuzzy
 msgid "Is Stock Move Line Origin"
-msgstr ""
+msgstr "É orixe de liña de movemento de existencias"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_stock_barcodes_option_group__confirmed_moves
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read__confirmed_moves
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read_inventory__confirmed_moves
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read_picking__confirmed_moves
+#, fuzzy
 msgid ""
 "It allows to work with movements without reservation (Without detailed "
 "operations)"
 msgstr ""
+"Permite traballar con movementos sen reserva (Sen operacións detalladas)"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__keep_result_package
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__keep_result_package
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__keep_result_package
+#, fuzzy
 msgid "Keep Result Package"
-msgstr ""
+msgstr "Manter o paquete resultante"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__keep_screen_values
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__keep_screen_values
+#, fuzzy
 msgid "Keep Screen Values"
-msgstr ""
+msgstr "Manter os valores da pantalla"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_action__key_char_shortcut
+#, fuzzy
 msgid "Key Char Shortcut"
-msgstr ""
+msgstr "Tecla de acceso rápido de carácter"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_action__key_shortcut
+#, fuzzy
 msgid "Key Shortcut"
-msgstr ""
+msgstr "Tecla de acceso rápido"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_report_stock_barcodes_report_barcode_actions____last_update
@@ -1033,8 +1259,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory____last_update
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking____last_update
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_report_stock_barcodes_report_barcode_actions__write_uid
@@ -1046,8 +1273,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__write_uid
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__write_uid
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_report_stock_barcodes_report_barcode_actions__write_date
@@ -1059,424 +1287,488 @@ msgstr ""
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__write_date
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__write_date
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__line_ids
+#, fuzzy
 msgid "Line"
-msgstr ""
+msgstr "Liña"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__location_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__location_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__location_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__location_id
+#, fuzzy
 msgid "Location"
-msgstr ""
+msgstr "Localización"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__location_dest_id
+#, fuzzy
 msgid "Location Dest"
-msgstr ""
+msgstr "Localización dest"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__location_field_to_sort
+#, fuzzy
 msgid "Location Field To Sort"
-msgstr ""
+msgstr "Campo de localización para ordenar"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__location_name
+#, fuzzy
 msgid "Location Name"
-msgstr ""
+msgstr "Nome da localización"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__location_dest_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__location_dest_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__location_dest_id
+#, fuzzy
 msgid "Location dest."
-msgstr ""
+msgstr "Localización dest."
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__lot_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__lot_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__lot_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__lot_id
+#, fuzzy
 msgid "Lot"
-msgstr ""
+msgstr "Lote"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_inventory_form
+#, fuzzy
 msgid "Lot S/N:"
-msgstr ""
+msgstr "Lote/N.º de serie:"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_new_lot__lot_name
+#, fuzzy
 msgid "Lot name"
-msgstr ""
+msgstr "Nome do lote"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__lot_name
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__lot_name
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__lot_name
+#, fuzzy
 msgid "Lot/Serial Number Name"
-msgstr ""
+msgstr "Nome do número de serie/lote"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_picking_form
+#, fuzzy
 msgid "Lot:"
-msgstr ""
+msgstr "Lote:"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__manual_entry
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__manual_entry
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__manual_entry
+#, fuzzy
 msgid "Manual"
-msgstr ""
+msgstr "Manual"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__manual_entry_field_focus
+#, fuzzy
 msgid "Manual Entry Field Focus"
-msgstr ""
+msgstr "Campo a seleccionar ao activar a entrada manual"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__manual_entry
+#, fuzzy
 msgid "Manual entry"
-msgstr ""
+msgstr "Asento manual"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Manual entry OK"
-msgstr ""
+msgstr "Entrada manual correcta"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option__message
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__message
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__message
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__message
+#, fuzzy
 msgid "Message"
-msgstr ""
+msgstr "Mensaxe"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__message_step
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__message_step
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__message_step
+#, fuzzy
 msgid "Message Step"
-msgstr ""
+msgstr "Paso da mensaxe"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__message_type
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__message_type
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__message_type
+#, fuzzy
 msgid "Message Type"
-msgstr ""
+msgstr "Tipo de mensaxe"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__barcode_guided_mode
+#, fuzzy
 msgid "Mode"
-msgstr ""
+msgstr "Modo"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "More than one lot found\n"
 "Scan product before"
 msgstr ""
+"Atopouse máis dun lote\n"
+"Escanee o produto antes"
 
 #. module: stock_barcodes
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__wiz_stock_barcodes_read__message_type__more_match
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__wiz_stock_barcodes_read_inventory__message_type__more_match
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__wiz_stock_barcodes_read_picking__message_type__more_match
+#, fuzzy
 msgid "More than one matches found"
-msgstr ""
+msgstr "Atopouse máis dunha coincidencia"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "More than one package found"
-msgstr ""
+msgstr "Atopouse máis dun paquete"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "More than one product found"
-msgstr ""
+msgstr "Atopouse máis dun produto"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__move_line_ids
+#, fuzzy
 msgid "Move Line"
-msgstr ""
+msgstr "Liña de movemento"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_todo_kanban
+#, fuzzy
 msgid "NOT AVAILABLE"
-msgstr ""
+msgstr "NON DISPOÑIBLE"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_action__name
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option__name
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__name
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: stock_barcodes
 #: model:ir.actions.act_window,name:stock_barcodes.action_stock_barcodes_new_lot
+#, fuzzy
 msgid "New Lot"
-msgstr ""
+msgstr "Novo lote"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read_picking.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "New Move:"
-msgstr ""
+msgstr "Novo movemento:"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_picking_type__new_picking_barcode_option_group_id
+#, fuzzy
 msgid "New Picking Barcode Option Group"
-msgstr ""
+msgstr "Novo grupo de opcións de código de barras de albará"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_todo_kanban
+#, fuzzy
 msgid "Next"
-msgstr ""
+msgstr "Seguinte"
 
 #. module: stock_barcodes
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__stock_move__barcode_backorder_action__skip_backorder
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_todo_kanban
+#, fuzzy
 msgid "No Backorder"
-msgstr ""
+msgstr "Sen entrega pendente"
 
 #. module: stock_barcodes
 #. odoo-javascript
 #: code:addons/stock_barcodes/static/src/views/actions/stock_barcode_main_menu.esm.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "No action found with barcode: "
-msgstr ""
+msgstr "Non se atopou ningunha acción co código de barras: "
 
 #. module: stock_barcodes
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__wiz_stock_barcodes_read__message_type__not_found
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__wiz_stock_barcodes_read_inventory__message_type__not_found
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__wiz_stock_barcodes_read_picking__message_type__not_found
+#, fuzzy
 msgid "No barcode found"
-msgstr ""
+msgstr "Código de barras non atopado"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read_picking.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "No pending lines for this product"
-msgstr ""
+msgstr "Non hai liñas pendentes para este produto"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "No stock available for this lot with screen values"
-msgstr ""
+msgstr "Non hai dispoñibilidade para este lote cos valores da pantalla"
 
 #. module: stock_barcodes
 #: model_terms:ir.actions.act_window,help:stock_barcodes.stock_barcodes_action_picking_tree_ready
+#, fuzzy
 msgid "No transfer found. Let's create one!"
-msgstr ""
+msgstr "Non se atopou ningún traslado. Cremos un!"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_candidate_picking__note
+#, fuzzy
 msgid "Notes"
-msgstr ""
+msgstr "Notas"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "OK"
-msgstr ""
+msgstr "Aceptar"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_todo_kanban
+#, fuzzy
 msgid "Odoo will not create a backorder for this move. Are you sure?"
-msgstr ""
+msgstr "Odoo non creará unha entrega parcial para este movemento. Está seguro?"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form
+#, fuzzy
 msgid "Open actions"
-msgstr ""
+msgstr "Abrir accións"
 
 #. module: stock_barcodes
 #: model:ir.actions.act_window,name:stock_barcodes.stock_barcodes_action_picking_tree_ready
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__stock_barcodes_option_group__source_pending_moves__move_ids
 #: model:stock.barcodes.action,name:stock_barcodes.stock_barcodes_action_barcode_operations
+#, fuzzy
 msgid "Operations"
-msgstr ""
+msgstr "Operacións"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__option_ids
+#, fuzzy
 msgid "Option"
-msgstr ""
+msgstr "Opción"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option__option_group_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__option_group_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__option_group_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__option_group_id
+#, fuzzy
 msgid "Option Group"
-msgstr ""
+msgstr "Grupo de opcións"
 
 #. module: stock_barcodes
 #: model:ir.model,name:stock_barcodes.model_stock_barcodes_option
+#, fuzzy
 msgid "Options for barcode interface"
-msgstr ""
+msgstr "Opcións para a interface de códigos de barras"
 
 #. module: stock_barcodes
 #: model:ir.model,name:stock_barcodes.model_stock_barcodes_option_group
+#, fuzzy
 msgid "Options group for barcode interface"
-msgstr ""
+msgstr "Grupo de opcións para a interface de códigos de barras"
 
 #. module: stock_barcodes
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__stock_barcodes_option_group__location_field_to_sort__location_id
+#, fuzzy
 msgid "Origin Location"
-msgstr ""
+msgstr "Localización de orixe"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_stock_barcodes_option_group__source_pending_moves
+#, fuzzy
 msgid "Origin of the data to generate the movements to process"
-msgstr ""
+msgstr "Orixe dos datos para xerar os movementos que hai que realizar"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__owner_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__owner_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__owner_id
+#, fuzzy
 msgid "Owner"
-msgstr ""
+msgstr "Propietario"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__package_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__package_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__package_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__package_id
+#, fuzzy
 msgid "Package"
-msgstr ""
+msgstr "Paquete"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__package_product_qty
+#, fuzzy
 msgid "Package Product Qty"
-msgstr ""
+msgstr "Cant. de produto no paquete"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__packaging_qty
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__packaging_qty
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__packaging_qty
+#, fuzzy
 msgid "Package Qty"
-msgstr ""
+msgstr "Cant. de empaquetado"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_picking_form
+#, fuzzy
 msgid "Package:"
-msgstr ""
+msgstr "Paquete:"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__packaging_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__packaging_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__packaging_id
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_packaging_form
+#, fuzzy
 msgid "Packaging"
-msgstr ""
+msgstr "Embalaxe"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_candidate_picking__partner_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__partner_id
+#, fuzzy
 msgid "Partner"
-msgstr ""
+msgstr "Contacto"
 
 #. module: stock_barcodes
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__stock_move__barcode_backorder_action__pending
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__stock_move_line__barcode_scan_state__pending
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__wiz_stock_barcodes_read_todo__state__pending
+#, fuzzy
 msgid "Pending"
-msgstr ""
+msgstr "Pendente"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__pending_move_ids
+#, fuzzy
 msgid "Pending Move"
-msgstr ""
+msgstr "Movemento pendente"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_picking_form
+#, fuzzy
 msgid "Pending moves"
-msgstr ""
+msgstr "Movementos pendentes"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_candidate_picking__picking_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__picking_id
+#, fuzzy
 msgid "Picking"
-msgstr ""
+msgstr "Albará"
 
 #. module: stock_barcodes
 #: model:stock.barcodes.action,name:stock_barcodes.stock_barcodes_action_picking_in
+#, fuzzy
 msgid "Picking IN"
-msgstr ""
+msgstr "Albará de ENTRADA"
 
 #. module: stock_barcodes
 #: model:stock.barcodes.action,name:stock_barcodes.stock_barcodes_action_picking_int
+#, fuzzy
 msgid "Picking INTERNAL"
-msgstr ""
+msgstr "Albará INTERNO"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__picking_mode
+#, fuzzy
 msgid "Picking Mode"
-msgstr ""
+msgstr "Modo de albará"
 
 #. module: stock_barcodes
 #: model:stock.barcodes.action,name:stock_barcodes.stock_barcodes_action_picking_out
+#, fuzzy
 msgid "Picking OUT"
-msgstr ""
+msgstr "Albará de SAÍDA"
 
 #. module: stock_barcodes
 #: model:ir.model,name:stock_barcodes.model_stock_picking_type
+#, fuzzy
 msgid "Picking Type"
-msgstr ""
+msgstr "Tipo de albará"
 
 #. module: stock_barcodes
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__wiz_stock_barcodes_read_picking__picking_mode__picking
+#, fuzzy
 msgid "Picking mode"
-msgstr ""
+msgstr "Modo de albará"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__picking_product_qty
+#, fuzzy
 msgid "Picking quantities"
-msgstr ""
+msgstr "Cantidades do albará"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__picking_ids
+#, fuzzy
 msgid "Pickings"
-msgstr ""
+msgstr "Albarás"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__position_index
+#, fuzzy
 msgid "Position Index"
-msgstr ""
+msgstr "Índice de posición"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_todo_kanban
+#, fuzzy
 msgid "Previous"
-msgstr ""
+msgstr "Anterior"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_action_tree
+#, fuzzy
 msgid "Print barcodes"
-msgstr ""
+msgstr "Imprimir códigos de barras"
 
 #. module: stock_barcodes
 #: model:ir.model,name:stock_barcodes.model_report_stock_barcodes_report_barcode_actions
+#, fuzzy
 msgid "Print barcodes from barcode actions"
-msgstr ""
+msgstr "Imprimir códigos de barras das accións"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_new_lot__product_id
@@ -1484,400 +1776,458 @@ msgstr ""
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__product_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__product_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__product_id
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__total_product_uom_qty
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__total_product_uom_qty
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__total_product_uom_qty
+#, fuzzy
 msgid "Product Demand"
-msgstr ""
+msgstr "Demanda de produto"
 
 #. module: stock_barcodes
 #: model:ir.model,name:stock_barcodes.model_stock_move_line
+#, fuzzy
 msgid "Product Moves (Stock Move Line)"
-msgstr ""
+msgstr "Movementos de produto (liña de movemento de existencias)"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__product_packaging_ids
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__product_packaging_ids
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__product_packaging_ids
+#, fuzzy
 msgid "Product Packages"
-msgstr ""
+msgstr "Paquetes de produtos"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__product_qty
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__product_qty
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__product_qty
+#, fuzzy
 msgid "Product Qty"
-msgstr ""
+msgstr "Ctd. de produto"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__total_product_qty_done
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__total_product_qty_done
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__total_product_qty_done
+#, fuzzy
 msgid "Product Qty. Done"
-msgstr ""
+msgstr "Cant. de produto feita"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__product_uom_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__product_uom_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__product_uom_id
+#, fuzzy
 msgid "Product Uom"
-msgstr ""
+msgstr "UdM do produto"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_picking_form
+#, fuzzy
 msgid "Put in Pack"
-msgstr ""
+msgstr "Pór en paquete"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_picking_form
+#, fuzzy
 msgid "Put in pack"
-msgstr ""
+msgstr "Pór no paquete"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__qty_available
+#, fuzzy
 msgid "Qty Available"
-msgstr ""
+msgstr "Cant. dispoñible"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__qty_done_rest
+#, fuzzy
 msgid "Qty Done Rest"
-msgstr ""
+msgstr "Cantidade realizada restante"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read_picking.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Quantities not available in location"
-msgstr ""
+msgstr "Cantidades non dispoñibles na localización"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read_picking.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Quantities scanned are higher than necessary"
-msgstr ""
+msgstr "As cantidades escaneadas son superiores ás necesarias"
 
 #. module: stock_barcodes
 #: model:ir.model,name:stock_barcodes.model_stock_quant
+#, fuzzy
 msgid "Quants"
-msgstr ""
+msgstr "Cantos"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_picking_form
+#, fuzzy
 msgid "Range"
-msgstr ""
+msgstr "Autonomía"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__display_read_quant
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_inventory_form
+#, fuzzy
 msgid "Read items"
-msgstr ""
+msgstr "Artigos lidos"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__display_read_quant
+#, fuzzy
 msgid "Read items on inventory mode"
-msgstr ""
+msgstr "Artigos lidos en modo inventario"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_form_manual_qty
+#, fuzzy
 msgid "Reopen"
-msgstr ""
+msgstr "Reabrir"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option__required
+#, fuzzy
 msgid "Required"
-msgstr ""
+msgstr "Obrigatorio"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__res_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__res_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__res_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__res_ids
+#, fuzzy
 msgid "Res"
-msgstr ""
+msgstr "Resolución"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__res_model_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__res_model_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__res_model_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__res_model_id
+#, fuzzy
 msgid "Res Model"
-msgstr ""
+msgstr "Modelo do recurso"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_candidate_picking__product_qty_reserved
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__product_qty_reserved
+#, fuzzy
 msgid "Reserved"
-msgstr ""
+msgstr "Reservado"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_todo_kanban
+#, fuzzy
 msgid "Restore to pending"
-msgstr ""
+msgstr "Restablecer a pendente"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__result_package_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__result_package_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__result_package_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__result_package_id
+#, fuzzy
 msgid "Result Package"
-msgstr ""
+msgstr "Paquete resultante"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Review and confirm"
-msgstr ""
+msgstr "Revisar e confirmar"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read_picking.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "S/N Already in picking"
-msgstr ""
+msgstr "N/S xa no albará"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read_picking.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "S/N already created"
-msgstr ""
+msgstr "N/S xa creado"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_candidate_picking__scan_count
+#, fuzzy
 msgid "Scan Count"
-msgstr ""
+msgstr "Cantidade de lecturas"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_move_line__barcode_scan_state
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__state
+#, fuzzy
 msgid "Scan State"
-msgstr ""
+msgstr "Estado de lectura"
 
 #. module: stock_barcodes
 #. odoo-javascript
 #: code:addons/stock_barcodes/static/src/views/kanban/stock_barcodes_kanban.xml:0
 #: code:addons/stock_barcodes/static/src/views/kanban/stock_barcodes_kanban.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Scan a"
-msgstr ""
+msgstr "Escanear un"
 
 #. module: stock_barcodes
 #. odoo-javascript
 #: code:addons/stock_barcodes/static/src/views/actions/stock_barcode_main_menu.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "Scan a barcode actions"
-msgstr ""
+msgstr "Escanear unha acción de código de barras"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.report_barcode_actions
+#, fuzzy
 msgid "Scan your actions and streamline your actions."
-msgstr ""
+msgstr "Escanee as accións para axilizar as operacións."
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Scan {}"
-msgstr ""
+msgstr "Escanear {}"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__selected_pending_move_id
+#, fuzzy
 msgid "Selected Pending Move"
-msgstr ""
+msgstr "Movemento pendente seleccionado"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_action__sequence
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option__sequence
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_stock_barcodes_option_group__manual_entry_field_focus
+#, fuzzy
 msgid "Set field to set focus when manual entry mode is enabled"
 msgstr ""
+"Estableza o campo ao que levar o cursor cando se activa o modo de entrada "
+"manual"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__show_detailed_operations
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__show_detailed_operations
+#, fuzzy
 msgid "Show Detailed Operations"
-msgstr ""
+msgstr "Mostrar operacións detalladas"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__show_form_scan
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__show_form_scan
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__show_form_scan
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__show_form_scan
+#, fuzzy
 msgid "Show Form Scan"
-msgstr ""
+msgstr "Mostrar formulario de lectura"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read__create_lot
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read_inventory__create_lot
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read_picking__create_lot
+#, fuzzy
 msgid "Show lot name field"
-msgstr ""
+msgstr "Mostrar campo de nome de lote"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__show_pending_moves
+#, fuzzy
 msgid "Show pending moves"
-msgstr ""
+msgstr "Mostrar movementos pendentes"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_stock_barcodes_option_group__show_pending_moves
+#, fuzzy
 msgid "Shows a list of movements to process"
-msgstr ""
+msgstr "Amosa unha lista de movementos a realizar"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__picking_location_id
+#, fuzzy
 msgid "Source Location"
-msgstr ""
+msgstr "Localización de orixe"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__source_pending_moves
+#, fuzzy
 msgid "Source Pending Moves"
-msgstr ""
+msgstr "Orixe de movementos pendentes"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_picking_form
+#, fuzzy
 msgid "Start barcode interface"
-msgstr ""
+msgstr "Iniciar o lector de códigos de barras"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_candidate_picking__state
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__picking_state
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__picking_state
+#, fuzzy
 msgid "Status"
-msgstr ""
+msgstr "Estado"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option__step
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__step
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__step
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__step
+#, fuzzy
 msgid "Step"
-msgstr ""
+msgstr "Paso"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_option_group_form
+#, fuzzy
 msgid "Steps to scan"
-msgstr ""
+msgstr "Pasos para escanear"
 
 #. module: stock_barcodes
 #: model:ir.model,name:stock_barcodes.model_stock_move
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__stock_move_ids
+#, fuzzy
 msgid "Stock Move"
-msgstr ""
+msgstr "Movemento de existencias"
 
 #. module: stock_barcodes
 #. odoo-javascript
 #: code:addons/stock_barcodes/static/src/views/views.esm.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "The inventory adjustment has been validated"
-msgstr ""
+msgstr "Validouse o axuste de inventario"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "The product type is not allowed"
-msgstr ""
+msgstr "O tipo de produto non está permitido"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "The quantity is huge"
-msgstr ""
+msgstr "A cantidade é enorme"
 
 #. module: stock_barcodes
 #. odoo-javascript
 #: code:addons/stock_barcodes/static/src/views/views.esm.js:0
-#, python-format
+#, fuzzy, python-format
 msgid "The transfer has been validated"
-msgstr ""
+msgstr "Validouse o traslado"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/models/stock_barcodes_action.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "There can be no spaces at the beginning or end."
-msgstr ""
+msgstr "Non pode haber espazos ao principio nin ao final."
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_stock_picking_type__new_picking_barcode_option_group_id
+#, fuzzy
 msgid ""
 "This Barcode Option Group will be selected when clicking the 'New' button in"
 " an operation type. It will be used to create a non planned picking."
 msgstr ""
+"Este grupo de opcións de código de barras seleccionarase ao premer o botón "
+"\"Novo\" nun tipo de operación. Utilizarase para crear un albará non "
+"planificado."
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_todo_kanban
+#, fuzzy
 msgid "This move will be set to pending. Are you sure?"
-msgstr ""
+msgstr "Este movemento poñerase como pendente. Está seguro?"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__todo_line_ids
+#, fuzzy
 msgid "To Do Lines"
-msgstr ""
+msgstr "Liñas pendentes"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option__to_scan
+#, fuzzy
 msgid "To Scan"
-msgstr ""
+msgstr "A escanear"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__todo_line_id
+#, fuzzy
 msgid "Todo Line"
-msgstr ""
+msgstr "Liña pendente"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__todo_line_display_ids
+#, fuzzy
 msgid "Todo Line Display"
-msgstr ""
+msgstr "Liña pendente mostrada"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__product_tracking
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__product_tracking
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__product_tracking
+#, fuzzy
 msgid "Tracking"
-msgstr ""
+msgstr "Seguimento"
 
 #. module: stock_barcodes
 #: model:ir.model,name:stock_barcodes.model_stock_picking
+#, fuzzy
 msgid "Transfer"
-msgstr ""
+msgstr "Traslado"
 
 #. module: stock_barcodes
 #: model_terms:ir.actions.act_window,help:stock_barcodes.stock_barcodes_action_picking_tree_ready
+#, fuzzy
 msgid "Transfers allow you to move products from one location to another."
-msgstr ""
+msgstr "Os traslados permiten mover produtos dunha localización a outra."
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__picking_type_code
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__picking_code
+#, fuzzy
 msgid "Type of Operation"
-msgstr ""
+msgstr "Tipo de operación"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_pickingtype_filter
+#, fuzzy
 msgid "Type of operation"
-msgstr ""
+msgstr "Tipo de operación"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__uom_id
+#, fuzzy
 msgid "Uom"
-msgstr ""
+msgstr "UdM"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_stock_barcodes_option_group__use_location_dest_putaway
+#, fuzzy
 msgid "Use location dest. putaway"
-msgstr ""
+msgstr "Usar almacenamento da localización de destino"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_stock_quant___barcode_scanned
@@ -1885,196 +2235,219 @@ msgstr ""
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read___barcode_scanned
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read_inventory___barcode_scanned
 #: model:ir.model.fields,help:stock_barcodes.field_wiz_stock_barcodes_read_picking___barcode_scanned
+#, fuzzy
 msgid "Value of the last barcode scanned."
-msgstr ""
+msgstr "Valor do último código de barras escaneado."
 
 #. module: stock_barcodes
 #: model:ir.model.fields.selection,name:stock_barcodes.selection__wiz_stock_barcodes_read_picking__picking_type_code__incoming
+#, fuzzy
 msgid "Vendors"
-msgstr ""
+msgstr "Provedores"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read__visible_force_done
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_inventory__visible_force_done
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_picking__visible_force_done
+#, fuzzy
 msgid "Visible Force Done"
-msgstr ""
+msgstr "Forzar feito visible"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Waiting location"
-msgstr ""
+msgstr "Á espera de localización"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Waiting lot"
-msgstr ""
+msgstr "Á espera de lote"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Waiting product"
-msgstr ""
+msgstr "Á espera de produto"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Waiting quantities"
-msgstr ""
+msgstr "Á espera de introducir cantidade"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_stock_barcodes_option_group__barcode_guided_mode
+#, fuzzy
 msgid ""
 "When guided mode is selected, information will appear with the movement to "
 "be processed"
 msgstr ""
+"Cando se selecciona o modo guiado, aparecerá información co movemento que se "
+"vai procesar"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_candidate_picking__wiz_barcode_id
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_stock_barcodes_read_todo__wiz_barcode_id
+#, fuzzy
 msgid "Wiz Barcode"
-msgstr ""
+msgstr "Asistente de código de barras"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,field_description:stock_barcodes.field_wiz_candidate_picking__wiz_picking_id
+#, fuzzy
 msgid "Wizard Picking"
-msgstr ""
+msgstr "Asistente para ler códigos de barras desde os albarás"
 
 #. module: stock_barcodes
 #: model:ir.model,name:stock_barcodes.model_wiz_stock_barcodes_new_lot
+#, fuzzy
 msgid "Wizard to create new lot from barcode scanner"
-msgstr ""
+msgstr "Asistente para crear novo lote desde o lector de códigos de barras"
 
 #. module: stock_barcodes
 #: model:ir.model,name:stock_barcodes.model_wiz_stock_barcodes_read
+#, fuzzy
 msgid "Wizard to read barcode"
-msgstr ""
+msgstr "Asistente para ler código de barras"
 
 #. module: stock_barcodes
 #: model:ir.model,name:stock_barcodes.model_wiz_stock_barcodes_read_inventory
+#, fuzzy
 msgid "Wizard to read barcode on inventory"
-msgstr ""
+msgstr "Asistente para ler códigos de barras desde o inventario"
 
 #. module: stock_barcodes
 #: model:ir.model,name:stock_barcodes.model_wiz_stock_barcodes_read_picking
+#, fuzzy
 msgid "Wizard to read barcode on picking batch"
-msgstr ""
+msgstr "Asistente para ler códigos de barras desde as agrupacións de albarás"
 
 #. module: stock_barcodes
 #: model:ir.model,name:stock_barcodes.model_wiz_stock_barcodes_read_todo
+#, fuzzy
 msgid "Wizard to read barcode todo"
-msgstr ""
+msgstr "Asistente de movementos pendentes de lectura de códigos de barras"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Wrong location"
-msgstr ""
+msgstr "Localización incorrecta"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Wrong location dest"
-msgstr ""
+msgstr "Localización de destino incorrecta"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Wrong lot"
-msgstr ""
+msgstr "Lote incorrecto"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read_picking.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Wrong product"
-msgstr ""
+msgstr "Produto incorrecto"
 
 #. module: stock_barcodes
 #: model:ir.model.fields,help:stock_barcodes.field_stock_barcodes_option_group__group_key_for_todo_records
+#, fuzzy
 msgid ""
 "You can establish a list of fields that will act as a grouping key to generate the movements to be process.\n"
 "The object variable is used to refer to the source record\n"
 "For example, object.location_id,object.product_id,object.lot_id"
 msgstr ""
+"Pode establecer unha lista de campos que actuarán como clave de agrupación "
+"para xerar os movementos que se van realizar.\n"
+"Úsase a variable object para facer referencia ao rexistro orixe\n"
+"Por exemplo, object.location_id,object.product_id,object.lot_id"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read_picking.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "You can not add extra moves if you have not set a picking"
-msgstr ""
+msgstr "Non pode engadir movementos extra se non ten seleccionado un albará"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_todo_kanban
+#, fuzzy
 msgid ""
 "You have not set any quantity to this operation and it will be removed from "
 "pending moves. Are you sure?"
 msgstr ""
+"Non estableceu ningunha cantidade para esta operación e eliminarase dos "
+"movementos pendentes. Está seguro?"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_picking_form
+#, fuzzy
 msgid "lock picking"
-msgstr ""
+msgstr "pechar albará"
 
 #. module: stock_barcodes
 #. odoo-javascript
 #: code:addons/stock_barcodes/static/src/views/kanban/stock_barcodes_kanban.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "lot"
-msgstr ""
+msgstr "lote"
 
 #. module: stock_barcodes
 #. odoo-javascript
 #: code:addons/stock_barcodes/static/src/views/kanban/stock_barcodes_kanban.xml:0
 #: code:addons/stock_barcodes/static/src/views/kanban/stock_barcodes_kanban.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "or a"
-msgstr ""
+msgstr "ou un"
 
 #. module: stock_barcodes
 #. odoo-javascript
 #: code:addons/stock_barcodes/static/src/views/kanban/stock_barcodes_kanban.xml:0
 #: code:addons/stock_barcodes/static/src/views/kanban/stock_barcodes_kanban.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "product"
-msgstr ""
+msgstr "produto"
 
 #. module: stock_barcodes
 #. odoo-javascript
 #: code:addons/stock_barcodes/static/src/views/kanban/stock_barcodes_kanban.xml:0
 #: code:addons/stock_barcodes/static/src/views/kanban/stock_barcodes_kanban.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "to filter your records"
-msgstr ""
+msgstr "para filtrar os seus rexistros"
 
 #. module: stock_barcodes
 #. odoo-javascript
 #: code:addons/stock_barcodes/static/src/views/kanban/stock_barcodes_kanban.xml:0
 #: code:addons/stock_barcodes/static/src/views/kanban/stock_barcodes_kanban.xml:0
-#, python-format
+#, fuzzy, python-format
 msgid "transfer"
-msgstr ""
+msgstr "traslado"
 
 #. module: stock_barcodes
 #: model_terms:ir.ui.view,arch_db:stock_barcodes.view_stock_barcodes_read_picking_form
+#, fuzzy
 msgid "unlock picking"
-msgstr ""
+msgstr "desbloquear o albará"
 
 #. module: stock_barcodes
 #. odoo-python
 #: code:addons/stock_barcodes/wizard/stock_barcodes_read.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "{name} is required"
-msgstr ""
+msgstr "{name} é obrigatorio"
