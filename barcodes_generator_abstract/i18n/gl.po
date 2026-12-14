@@ -9,18 +9,20 @@ msgstr ""
 "Project-Id-Version: Odoo Server 9.0c\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2016-11-25 08:40+0000\n"
-"PO-Revision-Date: 2016-11-25 08:40+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2016\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: barcodes_generator_abstract
 #: model:ir.model.fields,help:barcodes_generator_abstract.field_barcode_generate_mixin__generate_type
 #: model:ir.model.fields,help:barcodes_generator_abstract.field_barcode_rule__generate_type
+#, fuzzy
 msgid ""
 "Allow to generate barcode, including a number  (a base) in the final "
 "barcode.\n"
@@ -29,126 +31,161 @@ msgid ""
 "base\n"
 " - 'Base managed by Sequence': System will generate the base via a sequence"
 msgstr ""
+"Permite xerar o código de barras, incluíndo un número (unha base) no código "
+"de barras final.\n"
+"\n"
+" - 'Base establecida manualmente': o usuario debe establecer manualmente o "
+"valor da base do código de barras.\n"
+" - 'Base xestionada por secuencia': o sistema xerará a base mediante unha "
+"secuencia"
 
 #. module: barcodes_generator_abstract
 #: model:ir.model.fields,field_description:barcodes_generator_abstract.field_barcode_rule__generate_automate
+#, fuzzy
 msgid "Automatic Generation"
-msgstr ""
+msgstr "Xeración automática"
 
 #. module: barcodes_generator_abstract
 #: model:ir.model.fields,field_description:barcodes_generator_abstract.field_barcode_generate_mixin__barcode_base
+#, fuzzy
 msgid "Barcode Base"
-msgstr ""
+msgstr "Base do código de barras"
 
 #. module: barcodes_generator_abstract
 #: model_terms:ir.ui.view,arch_db:barcodes_generator_abstract.view_barcode_rule_form
+#, fuzzy
 msgid "Barcode Generation"
-msgstr ""
+msgstr "Xeración de códigos de barras"
 
 #. module: barcodes_generator_abstract
 #: model:ir.ui.menu,name:barcodes_generator_abstract.menu_barcode_rule
+#, fuzzy
 msgid "Barcode Nomenclatures"
-msgstr ""
+msgstr "Nomenclaturas de código de barras"
 
 #. module: barcodes_generator_abstract
 #: model:ir.model,name:barcodes_generator_abstract.model_barcode_rule
 #: model:ir.model.fields,field_description:barcodes_generator_abstract.field_barcode_generate_mixin__barcode_rule_id
+#, fuzzy
 msgid "Barcode Rule"
-msgstr ""
+msgstr "Regra de código de barras"
 
 #. module: barcodes_generator_abstract
 #: model:ir.model.fields.selection,name:barcodes_generator_abstract.selection__barcode_rule__generate_type__sequence
+#, fuzzy
 msgid "Base managed by Sequence"
-msgstr ""
+msgstr "Base xestionada por secuencia"
 
 #. module: barcodes_generator_abstract
 #: model:ir.model.fields.selection,name:barcodes_generator_abstract.selection__barcode_rule__generate_type__manual
+#, fuzzy
 msgid "Base set Manually"
-msgstr ""
+msgstr "Base establecida manualmente"
 
 #. module: barcodes_generator_abstract
 #: model:ir.model.fields,help:barcodes_generator_abstract.field_barcode_rule__generate_automate
+#, fuzzy
 msgid ""
 "Check this to automatically generate a base and a barcode if this rule is "
 "selected."
 msgstr ""
+"Marque isto para xerar automaticamente unha base e un código de barras se se "
+"selecciona esta regra."
 
 #. module: barcodes_generator_abstract
 #: model:ir.model,name:barcodes_generator_abstract.model_barcode_generate_mixin
+#, fuzzy
 msgid "Generate Barcode Mixin"
-msgstr ""
+msgstr "Xerar código de barras mixto"
 
 #. module: barcodes_generator_abstract
 #: model:res.groups,name:barcodes_generator_abstract.generate_barcode
+#, fuzzy
 msgid "Generate Barcodes"
-msgstr ""
+msgstr "Xerar códigos de barras"
 
 #. module: barcodes_generator_abstract
 #. odoo-python
 #: code:addons/barcodes_generator_abstract/models/barcode_generate_mixin.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Generate Base can be used only with barcode rule with 'Generate Type' set to "
 "'Base managed by Sequence'"
 msgstr ""
+"Xerar base só se pode usar coa regra de código de barras con 'Xerar tipo' "
+"establecido en 'Base xestionada por secuencia'"
 
 #. module: barcodes_generator_abstract
 #: model:ir.model.fields,field_description:barcodes_generator_abstract.field_barcode_rule__generate_model
+#, fuzzy
 msgid "Generate Model"
-msgstr ""
+msgstr "Xerar modelo"
 
 #. module: barcodes_generator_abstract
 #: model:ir.model.fields,field_description:barcodes_generator_abstract.field_barcode_generate_mixin__generate_type
 #: model:ir.model.fields,field_description:barcodes_generator_abstract.field_barcode_rule__generate_type
+#, fuzzy
 msgid "Generate Type"
-msgstr ""
+msgstr "Xerar tipo"
 
 #. module: barcodes_generator_abstract
 #: model:ir.model.fields,field_description:barcodes_generator_abstract.field_barcode_rule__sequence_id
+#, fuzzy
 msgid "Generation Sequence"
-msgstr ""
+msgstr "Xeración de secuencia"
 
 #. module: barcodes_generator_abstract
 #: model:ir.model.fields,help:barcodes_generator_abstract.field_barcode_rule__generate_model
+#, fuzzy
 msgid "If 'Generate Type' is set, mention the model related to this rule."
-msgstr ""
+msgstr "Se establece 'Xerar tipo', indique o modelo relacionado con esta regra."
 
 #. module: barcodes_generator_abstract
 #: model_terms:ir.ui.view,arch_db:barcodes_generator_abstract.view_barcode_rule_form
+#, fuzzy
 msgid ""
 "If you leave the sequence field blank, a sequence will be created "
 "automatically when the barcode rule is saved, based on the padding of the "
 "barcode."
 msgstr ""
+"Se deixa o campo de secuencia en branco, crearase automaticamente unha "
+"secuencia cando se garde a regra de código de barras, baseada no recheo do "
+"código de barras."
 
 #. module: barcodes_generator_abstract
 #: model:ir.model.fields.selection,name:barcodes_generator_abstract.selection__barcode_rule__generate_type__no
+#, fuzzy
 msgid "No generation"
-msgstr ""
+msgstr "Non xerar"
 
 #. module: barcodes_generator_abstract
 #: model:ir.model.fields,field_description:barcodes_generator_abstract.field_barcode_rule__padding
+#, fuzzy
 msgid "Padding"
-msgstr ""
+msgstr "Recheo"
 
 #. module: barcodes_generator_abstract
 #: model:ir.model.fields,help:barcodes_generator_abstract.field_barcode_generate_mixin__barcode_rule_id
+#, fuzzy
 msgid "Select a rule to generate a barcode"
-msgstr ""
+msgstr "Seleccione unha regra para xerar un código de barras"
 
 #. module: barcodes_generator_abstract
 #. odoo-python
 #: code:addons/barcodes_generator_abstract/models/barcode_rule.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Sequence - %s"
-msgstr ""
+msgstr "Secuencia - %s"
 
 #. module: barcodes_generator_abstract
 #: model:ir.model.fields,help:barcodes_generator_abstract.field_barcode_generate_mixin__barcode_base
+#, fuzzy
 msgid ""
 "This value is used to generate barcode according to the setting of the "
 "barcode rule."
 msgstr ""
+"Este valor utilízase para xerar códigos de barras segundo a configuración da "
+"regra do código de barras."
 
 #~ msgid "ID"
 #~ msgstr "ID"
