@@ -6,256 +6,309 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_candidate_picking_batch__product_ref_done
+#, fuzzy
 msgid "#Product Ref done:"
-msgstr ""
+msgstr "#Referencias feitas:"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_candidate_picking_batch__product_ref_count
+#, fuzzy
 msgid "#Product Ref:"
-msgstr ""
+msgstr "#Referencias:"
 
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.view_stock_barcodes_read_picking_batch_form
+#, fuzzy
 msgid "<i class=\"fa fa-trash\" title=\"Remove\" style=\"font-size:1.5em\"/>"
-msgstr ""
+msgstr "<i class=\"fa fa-trash\" title=\"Retirar\" style=\"font-size:1.5em\"/>"
 
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.view_stock_barcodes_read_picking_batch_form
+#, fuzzy
 msgid "<i class=\"fa fa-upload\" title=\"Fill from pencil\" style=\"font-size:1.5em\"/>"
 msgstr ""
+"<i class=\"fa fa-upload\" title=\"Encher desde o lapis\" style=\"font-"
+"size:1.5em\"/>"
 
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.stock_batch_picking_form
+#, fuzzy
 msgid "<span class=\"o_stat_text\">Scan barcodes</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">Ler código de barras</span>"
 
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.view_stock_barcodes_read_picking_batch_form
+#, fuzzy
 msgid "<span for=\"product_ref_count\">#Ref: </span>"
-msgstr ""
+msgstr "<span for=\"product_ref_count\">#Ref: </span>"
 
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.view_stock_barcodes_read_picking_batch_form
+#, fuzzy
 msgid ""
 "<span> | </span>\n"
 "                                                    <span for=\"product_ref_done\">#Read: </span>"
 msgstr ""
+"<span> | </span>\n"
+"                                                    <span "
+"for=\"product_ref_done\">#Lidas: </span>"
 
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.view_stock_barcodes_read_picking_batch_form
+#, fuzzy
 msgid "Are you sure to validate the picking batch?"
-msgstr ""
+msgstr "Seguro que quere validar esta agrupación de albarás?"
 
 #. module: stock_barcodes_picking_batch
 #. odoo-python
 #: code:addons/stock_barcodes_picking_batch/wizard/stock_barcodes_read_picking_batch.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Barcode reader"
-msgstr ""
+msgstr "Escáner"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.actions.act_window,name:stock_barcodes_picking_batch.action_stock_barcodes_read_picking_batch
+#, fuzzy
 msgid "Barcodes Read"
-msgstr ""
+msgstr "Lector de códigos de barras"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model,name:stock_barcodes_picking_batch.model_stock_picking_batch
+#, fuzzy
 msgid "Batch Transfer"
-msgstr ""
+msgstr "Traslado por lote"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_candidate_picking_batch__name
+#, fuzzy
 msgid "Candidate Picking Batch"
-msgstr ""
+msgstr "Posibles grupos de albarás"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_stock_barcodes_read_picking__candidate_picking_batch_ids
+#, fuzzy
 msgid "Candidate picking batch"
-msgstr ""
+msgstr "Posibles grupos de albarás"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model,name:stock_barcodes_picking_batch.model_wiz_candidate_picking_batch
+#, fuzzy
 msgid "Candidate picking batchs for barcode interface"
-msgstr ""
+msgstr "Posibles grupos de albarás para o lector de códigos de barras"
 
 #. module: stock_barcodes_picking_batch
 #. odoo-python
 #: code:addons/stock_barcodes_picking_batch/wizard/stock_barcodes_read_picking_batch.py:0
 #: code:addons/stock_barcodes_picking_batch/wizard/stock_barcodes_read_picking_batch.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Click on picking batch pushpin to lock it"
-msgstr ""
+msgstr "Prema na chincheta do grupo para bloquealo"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_stock_barcodes_read_picking__confirmed_moves
+#, fuzzy
 msgid "Confirmed moves"
-msgstr ""
+msgstr "Movementos confirmados"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_candidate_picking_batch__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_candidate_picking_batch__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_candidate_picking_batch__date
+#, fuzzy
 msgid "Creation Date"
-msgstr ""
+msgstr "Data de creación"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields.selection,name:stock_barcodes_picking_batch.selection__wiz_stock_barcodes_read_picking__picking_type_code__outgoing
+#, fuzzy
 msgid "Customers"
-msgstr ""
+msgstr "Clientes"
 
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.view_stock_barcodes_read_picking_batch_form
+#, fuzzy
 msgid "Detailed operations"
-msgstr ""
+msgstr "Operacións detalladas"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_candidate_picking_batch__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_candidate_picking_batch__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields.selection,name:stock_barcodes_picking_batch.selection__wiz_stock_barcodes_read_picking__picking_type_code__internal
+#, fuzzy
 msgid "Internal"
-msgstr ""
+msgstr "Interno"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_candidate_picking_batch__is_pending
+#, fuzzy
 msgid "Is Pending"
-msgstr ""
+msgstr "Pendente"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,help:stock_barcodes_picking_batch.field_wiz_stock_barcodes_read_picking__confirmed_moves
+#, fuzzy
 msgid ""
 "It allows to work with movements without reservation (Without detailed "
 "operations)"
 msgstr ""
+"Permite traballar con movementos sen reserva (Sen operacións detalladas)"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_candidate_picking_batch____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_candidate_picking_batch__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_candidate_picking_batch__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.view_stock_barcodes_read_picking_batch_form
+#, fuzzy
 msgid "Lot:"
-msgstr ""
+msgstr "Lote:"
 
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.view_stock_barcodes_read_picking_batch_form
+#, fuzzy
 msgid "Open"
-msgstr ""
+msgstr "Aberto"
 
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.view_stock_barcodes_read_picking_batch_form
+#, fuzzy
 msgid "Package:"
-msgstr ""
+msgstr "Paquete:"
 
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.view_stock_barcodes_read_picking_batch_form
+#, fuzzy
 msgid "Pending moves"
-msgstr ""
+msgstr "Movementos pendentes"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_stock_barcodes_read_picking__picking_batch_id
+#, fuzzy
 msgid "Picking Batch"
-msgstr ""
+msgstr "Grupo de albarás"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_stock_barcodes_read_picking__picking_mode
+#, fuzzy
 msgid "Picking Mode"
-msgstr ""
+msgstr "Modo de albará"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_candidate_picking_batch__picking_batch_id
 #: model:stock.barcodes.action,name:stock_barcodes_picking_batch.stock_barcodes_action_picking_batch
+#, fuzzy
 msgid "Picking batch"
-msgstr ""
+msgstr "Grupo de albarás"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields.selection,name:stock_barcodes_picking_batch.selection__wiz_stock_barcodes_read_picking__picking_mode__picking_batch
+#, fuzzy
 msgid "Picking batch mode"
-msgstr ""
+msgstr "Modo de recollida por lotes"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_stock_barcodes_read_picking__picking_batch_product_qty
+#, fuzzy
 msgid "Picking batch quantities"
-msgstr ""
+msgstr "Cantidades do grupo"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_candidate_picking_batch__scan_count
+#, fuzzy
 msgid "Scan Count"
-msgstr ""
+msgstr "Cantidade de lecturas"
 
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.stock_batch_picking_form
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.stock_picking_batch_kanban
+#, fuzzy
 msgid "Start barcode interface"
-msgstr ""
+msgstr "Iniciar o lector de códigos de barras"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_candidate_picking_batch__state
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_stock_barcodes_read_picking__picking_type_code
+#, fuzzy
 msgid "Type of Operation"
-msgstr ""
+msgstr "Tipo de operación"
 
 #. module: stock_barcodes_picking_batch
 #: model_terms:ir.ui.view,arch_db:stock_barcodes_picking_batch.view_stock_barcodes_read_picking_batch_form
+#, fuzzy
 msgid "Validate"
-msgstr ""
+msgstr "Validar"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields.selection,name:stock_barcodes_picking_batch.selection__wiz_stock_barcodes_read_picking__picking_type_code__incoming
+#, fuzzy
 msgid "Vendors"
-msgstr ""
+msgstr "Provedores"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_candidate_picking_batch__wiz_barcode_id
+#, fuzzy
 msgid "Wiz Barcode"
-msgstr ""
+msgstr "Asistente de código de barras"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model.fields,field_description:stock_barcodes_picking_batch.field_wiz_candidate_picking_batch__wiz_picking_batch_id
+#, fuzzy
 msgid "Wizard Picking Batch"
-msgstr ""
+msgstr "Asistente de recollida por lotes"
 
 #. module: stock_barcodes_picking_batch
 #: model:ir.model,name:stock_barcodes_picking_batch.model_wiz_stock_barcodes_read_picking
+#, fuzzy
 msgid "Wizard to read barcode on picking batch"
-msgstr ""
+msgstr "Asistente para ler códigos de barras desde as agrupacións de albarás"
