@@ -6,79 +6,98 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 00:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_packaging_multi_barcode
 #. odoo-python
 #: code:addons/product_packaging_multi_barcode/models/product_barcode.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "A packaging already uses the barcode or the barcode is already assigned to "
 "product(s)"
 msgstr ""
+"Unha embalaxe xa usa o código de barras ou o código de barras xa está "
+"asignado a produto(s)"
 
 #. module: product_packaging_multi_barcode
 #: model:ir.model.fields,help:product_packaging_multi_barcode.field_product_packaging__barcode
+#, fuzzy
 msgid ""
 "Barcode used for packaging identification. Scan this packaging barcode from "
 "a transfer in the Barcode app to move all the contained units"
 msgstr ""
+"Código de barras utilizado para a identificación das embalaxes. Escanee este "
+"código de barras desde un traslado na aplicación Código de barras para mover "
+"todas as unidades contidas."
 
 #. module: product_packaging_multi_barcode
 #: model:ir.model.fields,field_description:product_packaging_multi_barcode.field_product_packaging__barcode_ids
+#, fuzzy
 msgid "Barcodes"
-msgstr ""
+msgstr "Códigos de barras"
 
 #. module: product_packaging_multi_barcode
 #: model:ir.model.fields,field_description:product_packaging_multi_barcode.field_product_barcode__display_product_id
+#, fuzzy
 msgid "Display Product"
-msgstr ""
+msgstr "Mostrar produto"
 
 #. module: product_packaging_multi_barcode
 #: model:ir.model,name:product_packaging_multi_barcode.model_product_barcode
+#, fuzzy
 msgid "Individual item in a product's barcode list"
-msgstr ""
+msgstr "Artigo individual na lista de códigos de barras dun produto"
 
 #. module: product_packaging_multi_barcode
 #: model:ir.model.fields,field_description:product_packaging_multi_barcode.field_product_packaging__barcode
+#, fuzzy
 msgid "Main barcode"
-msgstr ""
+msgstr "Código de barras principal"
 
 #. module: product_packaging_multi_barcode
 #: model:ir.model.fields,field_description:product_packaging_multi_barcode.field_product_barcode__packaging_id
+#, fuzzy
 msgid "Packaging"
-msgstr ""
+msgstr "Embalaxe"
 
 #. module: product_packaging_multi_barcode
 #: model:ir.model,name:product_packaging_multi_barcode.model_product_packaging
+#, fuzzy
 msgid "Product Packaging"
-msgstr ""
+msgstr "Embalaxe do produto"
 
 #. module: product_packaging_multi_barcode
 #. odoo-python
 #: code:addons/product_packaging_multi_barcode/models/product_barcode.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "The Barcode \"%(barcode_name)s\" already exists for packaging \"%(name)s\" "
 "in the company %(company_name)s."
 msgstr ""
+"O código de barras \"%(barcode_name)s\" xa existe para a embalaxe \"%(name)"
+"s\" na empresa %(company_name)s."
 
 #. module: product_packaging_multi_barcode
 #. odoo-python
 #: code:addons/product_packaging_multi_barcode/models/product_barcode.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "The Barcode \"%(barcode_name)s\" already exists for product "
 "\"%(product_name)s\" in the company %(company_name)s"
 msgstr ""
+"O código de barras \"%(barcode_name)s\" xa existe para o produto \"%"
+"(product_name)s\" na empresa %(company_name)s"
 
 #. module: product_packaging_multi_barcode
 #: model_terms:ir.ui.view,arch_db:product_packaging_multi_barcode.product_barcode_view_search
+#, fuzzy
 msgid "display product"
-msgstr ""
+msgstr "mostrar produto"
