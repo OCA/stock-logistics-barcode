@@ -1308,6 +1308,13 @@ class WizStockBarcodesReadPicking(models.TransientModel):
         ).get_formview_action()
 
     def get_action_after_validate(self):
+        if self.env.context.get("stock_barcodes_back_to_previous_screen"):
+            # The scanner was opened from another screen (the transfer form or
+            # list): go back to it instead of stacking the operations list.
+            return {
+                "type": "ir.actions.client",
+                "tag": "stock_barcodes_back_to_previous_screen",
+            }
         action = self.with_context(
             operations_mode=True
         ).picking_id.picking_type_id.get_action_picking_tree_ready()

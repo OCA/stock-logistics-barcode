@@ -32,7 +32,9 @@
                         class="btn btn-primary o_stock_barcodes_picking_ref"
                         data-hotkey="shift+o"
                     >
-                        <field name="picking_id" />
+                        <!-- Without link: clicking the name runs the button
+                             instead of stacking the transfer form -->
+                        <field name="picking_id" options="{'no_open': True}" />
                     </button>
                     <field name="partner_id" invisible="1" />
                     <span
@@ -65,6 +67,10 @@
                 />
             </xpath>
             <field name="location_id" position="before">
+                <!-- The form only loads display_name with the control panel,
+                     hidden here: without it the breadcrumbs of the screens
+                     opened from the scanner name it "Unnamed" -->
+                <field name="display_name" invisible="1" />
                 <field name="picking_type_code" invisible="1" force_save="1" />
                 <field name="picking_id" invisible="1" force_save="1" />
                 <field name="show_detailed_operations" invisible="1" />
