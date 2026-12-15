@@ -125,6 +125,25 @@ class WizStockBarcodesReadTodo(models.TransientModel):
         for rec in self:
             rec.qty_picked = sum(ln.qty_picked for ln in rec.line_ids)
 
+    def _is_demand_picked(self):
+        """The whole demand of the moves has been read. The quantity of the moves
+        can not be used, because it includes the reserved quantity not read yet."""
+        self.ensure_one()
+        qty_picked = sum(
+            line.product_uom_id._compute_quantity(
+                line.qty_picked, line.product_id.uom_id, round=False
+            )
+            for line in self.stock_move_ids.move_line_ids
+        )
+        return (
+            float_compare(
+                qty_picked,
+                sum(self.stock_move_ids.mapped("product_qty")),
+                precision_rounding=self.product_id.uom_id.rounding or 0.01,
+            )
+            >= 0
+        )
+
     @api.depends(
         "line_ids",
         "line_ids.qty_picked",
@@ -144,8 +163,7 @@ class WizStockBarcodesReadTodo(models.TransientModel):
                 == "move_line_ids"
                 and rec.line_ids
                 and (
-                    sum(rec.stock_move_ids.mapped("quantity"))
-                    >= sum(rec.stock_move_ids.mapped("product_uom_qty"))
+                    rec._is_demand_picked()
                     or not any(
                         ln.barcode_scan_state == "pending" for ln in rec.line_ids
                     )

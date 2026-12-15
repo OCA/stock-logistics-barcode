@@ -32,6 +32,7 @@ class TestStockBarcodesGuided(TestCommonStockBarcodes):
                 "code": "OUT",
                 "barcode_guided_mode": "guided",
                 "source_pending_moves": "move_line_ids",
+                "show_pending_moves": True,
                 "option_ids": [
                     Command.create(
                         {
@@ -84,10 +85,24 @@ class TestStockBarcodesGuided(TestCommonStockBarcodes):
         )
         return self.WizScanReadPicking.browse(action["res_id"])
 
+    def test_reserved_lines_are_pending(self):
+        """Reserved quantities are not read quantities"""
+        wiz = self._open_wizard()
+        first, second = wiz.todo_line_ids
+        self.assertEqual(wiz.todo_line_ids.mapped("state"), ["pending", "pending"])
+        self.assertEqual(wiz.todo_line_id, first)
+        self.assertEqual(wiz.product_id, self.product_wo_tracking)
+        # Once the first one is read, the second one is proposed
+        wiz.action_confirm()
+        first, second = wiz.todo_line_ids
+        self.assertEqual(first.state, "done")
+        self.assertEqual(second.state, "pending")
+        self.assertEqual(wiz.todo_line_id, second)
+        self.assertEqual(wiz.product_id, self.product_tracking)
+
     def test_navigate_todo_lines(self):
         wiz = self._open_wizard()
         first, second = wiz.todo_line_ids
-        wiz.determine_todo_action(forced_todo_line=first)
         self.assertEqual(wiz.todo_line_id, first)
         self.assertEqual(wiz.product_id, self.product_wo_tracking)
         self.assertEqual(wiz.location_id, self.location_1)
