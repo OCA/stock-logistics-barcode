@@ -390,13 +390,16 @@ class WizStockBarcodesReadPicking(models.TransientModel):
             "product_uom_id": (self.product_uom_id or self.product_id.uom_id).id,
             "product_id": self.product_id.id,
             "location_id": self.location_id.id,
-            "location_dest_id": self.location_dest_id.id,
             "lot_id": self.lot_id.id,
             "lot_name": self.lot_name,
             "barcode_scan_state": "done_forced",
             "package_id": self.package_id.id,
             "result_package_id": self.result_package_id.id,
         }
+        # Without a destination on the screen (e.g. an operation type without
+        # barcode option group), let the line take the one of its move
+        if self.location_dest_id:
+            vals["location_dest_id"] = self.location_dest_id.id
         if self.owner_id:
             vals["owner_id"] = self.owner_id.id
         return vals

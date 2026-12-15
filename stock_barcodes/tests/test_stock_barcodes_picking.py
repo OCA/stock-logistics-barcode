@@ -218,6 +218,44 @@ class TestStockBarcodesPicking(TestCommonStockBarcodes):
         self.assertEqual(sml.qty_picked, 1.0)
         self.assertEqual(wiz.location_id, self.location_1)
 
+    def test_scan_without_option_group_keeps_move_destination(self):
+        # An operation type without barcode option group: the scan screen has
+        # no destination, so the lines it creates take their move's one
+        # instead of failing on the required "To" field.
+        picking_type_int = self.env.ref("stock.picking_type_internal")
+        picking_type_int.barcode_option_group_id = False
+        self.env["stock.quant"]._update_available_quantity(
+            self.product_wo_tracking, self.location_1, 5
+        )
+        picking = self.env["stock.picking"].create(
+            {
+                "location_id": self.location_1.id,
+                "location_dest_id": self.location_2.id,
+                "picking_type_id": picking_type_int.id,
+                "move_ids": [
+                    Command.create(
+                        {
+                            "product_id": self.product_wo_tracking.id,
+                            "product_uom_qty": 3,
+                            "product_uom": self.product_wo_tracking.uom_id.id,
+                            "location_id": self.location_1.id,
+                            "location_dest_id": self.location_2.id,
+                        }
+                    )
+                ],
+            }
+        )
+        picking.action_confirm()
+        picking.action_assign()
+        action = picking.action_barcode_scan()
+        wiz = self.ScanReadPicking.browse(action["res_id"])
+        self.assertFalse(wiz.location_dest_id)
+        self.action_barcode_scanned(wiz, self.product_wo_tracking.barcode)
+        self.action_barcode_scanned(wiz, self.product_wo_tracking.barcode)
+        lines = picking.move_line_ids
+        self.assertEqual(sum(lines.mapped("qty_picked")), 2.0)
+        self.assertEqual(lines.location_dest_id, self.location_2)
+
     def test_in_redirects_dest_to_scanned_bin(self):
         # Reception: choosing a destination bin (e.g. scanning it) must
         # redirect the product to it, even when the line was already routed
