@@ -9,3 +9,5 @@ from . import test_stock_quant
 from . import test_stock_picking_type
 from . import test_barcode_actions_report
 from . import test_stock_barcodes_fixes
+from . import test_stock_barcodes_guided
+from . import test_stock_barcodes_fill_from_quants
