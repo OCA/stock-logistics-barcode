@@ -5,6 +5,10 @@ import {browser} from "@web/core/browser/browser";
 import {registry} from "@web/core/registry";
 
 export class StockBarcodesMainMenu extends Component {
+    // Forces the full screen display: the ir.actions.client record uses the
+    // "main" target so that opening the menu clears the breadcrumbs.
+    static target = "fullscreen";
+
     setup() {
         this.actionService = useService("action");
         this.ormService = useService("orm");
