@@ -32,8 +32,32 @@ class StockPicking extends models.Model {
     _records = [{id: 1, name: "Transfer"}];
 }
 
+class WizStockBarcodesRead extends models.Model {
+    _name = "wiz.stock.barcodes.read";
+    lot_name = fields.Char();
+    _records = [{id: 1}];
+}
+
 defineMailModels();
-defineModels([BarcodeTest, StockPicking]);
+defineModels([BarcodeTest, StockPicking, WizStockBarcodesRead]);
+
+async function mountBarcodeReadForm() {
+    onRpc("action_confirm", () => {
+        expect.step("confirm");
+        return false;
+    });
+    await mountView({
+        type: "form",
+        resModel: "wiz.stock.barcodes.read",
+        resId: 1,
+        arch: `<form>
+            <field name="lot_name"/>
+            <button name="action_confirm" type="object" string="Confirm"/>
+        </form>`,
+    });
+    // As after clicking the scale button of the quantity, which is not focusable
+    queryOne(".o_field_widget[name='lot_name'] input").blur();
+}
 
 test("normal form buttons retain native hotkey attributes", async () => {
     onRpc("action_confirm", () => {
@@ -109,4 +133,29 @@ test("transfer scanning requires a concrete transfer", async () => {
     expect(".o_kanban_stock_barcodes").toHaveCount(0);
     await contains("button[name='action_barcode_scan']").click();
     expect.verifySteps(["open scanner"]);
+});
+
+test("Enter out of any input validates the barcode reading", async () => {
+    await mountBarcodeReadForm();
+    await press("Enter");
+    await animationFrame();
+    expect.verifySteps(["confirm"]);
+});
+
+test("Enter in an input keeps its own behavior", async () => {
+    await mountBarcodeReadForm();
+    await contains(".o_field_widget[name='lot_name'] input").click();
+    await press("Enter");
+    await animationFrame();
+    expect.verifySteps([]);
+});
+
+test("Enter ending a barcode scan does not validate the reading", async () => {
+    await mountBarcodeReadForm();
+    for (const key of "4006381333931") {
+        await press(key);
+    }
+    await press("Enter");
+    await animationFrame();
+    expect.verifySteps([]);
 });

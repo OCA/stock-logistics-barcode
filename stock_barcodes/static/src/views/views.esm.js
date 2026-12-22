@@ -70,6 +70,44 @@ export function barcodeAddHotkeyOverlays(activeElement) {
     barcodeOverlaysVisible = true;
 }
 
+const ENTER_OWN_TARGETS =
+    "input, textarea, select, button, a[href], [contenteditable=''], [contenteditable='true']";
+
+/**
+ * Enter pressed out of any input validates the reading, as the barcode
+ * screens did up to 15.0. The focus leaves the quantity input, for example,
+ * when the operator clicks the scale button to weigh, so the Enter of the
+ * quantity widgets alone is not enough. Inputs, buttons and links keep their
+ * own Enter behavior, and so does a dialog open over the screen: the button
+ * is searched in the active element of the UI only.
+ *
+ * @param {KeyboardEvent} ev
+ * @param {HTMLElement|Document} activeElement
+ */
+export function barcodeConfirmOnEnter(ev, activeElement) {
+    if (
+        ev.defaultPrevented ||
+        ev.isComposing ||
+        ev.altKey ||
+        ev.ctrlKey ||
+        ev.metaKey ||
+        ev.shiftKey ||
+        (ev.target instanceof Element && ev.target.closest(ENTER_OWN_TARGETS))
+    ) {
+        return;
+    }
+    for (const name of ["action_confirm", "action_force_done"]) {
+        const button = activeElement.querySelector(
+            `button[name='${name}']:not(:disabled)`
+        );
+        if (isVisible(button)) {
+            ev.preventDefault();
+            button.click();
+            return;
+        }
+    }
+}
+
 function setupView() {
     const actionService = useService("action");
     const uiService = useService("ui");
@@ -102,6 +140,8 @@ function setupView() {
                     type: "ir.actions.act_window",
                 }
             );
+        } else if (ev.key === "Enter") {
+            barcodeConfirmOnEnter(ev, uiService.activeElement);
         }
     };
 
