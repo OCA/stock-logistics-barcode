@@ -548,6 +548,64 @@ class TestStockBarcodesPicking(TestCommonStockBarcodes):
         self.action_barcode_scanned(self.wiz_scan_picking_out, "8433281006850")
         self.assertEqual(self.wiz_scan_picking_out.lot_id, lot_real)
 
+    def test_guided_location_by_removal_strategy(self):
+        """Guide the user by operations through the locations of a product in the
+        order of the removal strategy, although it is not the one of its lines.
+        """
+        self.barcode_option_group_out.write(
+            {
+                "barcode_guided_mode": "guided",
+                "source_pending_moves": "move_ids",
+                "show_pending_moves": "pending",
+                "keep_screen_values": True,
+            }
+        )
+        product = self.product_wo_tracking
+        # A package reserved as a whole goes after the loose units in the lines
+        package = self.StockQuantpackage.create({"name": "Test package"})
+        for location, qty, in_date, quant_package in (
+            (self.location_1, 10.0, "2021-02-01", False),
+            (self.location_2, 2.0, "2021-01-01", package.id),
+        ):
+            quant = self.StockQuant.create(
+                {
+                    "product_id": product.id,
+                    "location_id": location.id,
+                    "quantity": qty,
+                    "package_id": quant_package,
+                }
+            )
+            quant.in_date = in_date
+        # The operation of another product goes before
+        picking = self.picking_out_02
+        move = picking.move_ids.copy(
+            {"product_id": product.id, "product_uom_qty": 5, "picking_id": picking.id}
+        )
+        picking.action_confirm()
+        picking.action_assign()
+        # Read the lines in their default order, as when the screen is opened
+        move.invalidate_recordset(["move_line_ids"])
+        self.assertEqual(move.move_line_ids[:1].location_id, self.location_1)
+        action = picking.action_barcode_scan()
+        wiz = self.ScanReadPicking.browse(action["res_id"])
+        todo_line = wiz.todo_line_ids.filtered(lambda t: t.product_id == product)
+        self.assertEqual(todo_line.location_id, self.location_2)
+        todo_line.fill_from_pending_line()
+        self.assertEqual(wiz.location_id, self.location_2)
+        wiz.product_qty = 2
+        wiz.action_confirm()
+        # The user continues with the same product in the next location
+        self.assertEqual(wiz.guided_product_id, product)
+        self.assertEqual(wiz.guided_location_id, self.location_1)
+        self.assertEqual(wiz.location_id, self.location_1)
+        wiz.todo_line_id.fill_from_pending_line()
+        wiz.product_qty = 3
+        wiz.action_confirm()
+        self.assertEqual(
+            {line.location_id: line.qty_picked for line in move.move_line_ids},
+            {self.location_1: 3, self.location_2: 2},
+        )
+
     @classmethod
     def _create_barcode_option_group_incoming(cls):
         return cls.env["stock.barcodes.option.group"].create(

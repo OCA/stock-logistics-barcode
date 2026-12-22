@@ -197,6 +197,35 @@ class WizStockBarcodesReadPicking(models.TransientModel):
         self.fill_pending_moves()
         self.determine_todo_action()
 
+    def _get_guided_move_line(self, move):
+        """Return the detailed operation where the user has to go for a move: the
+        first pending one in the order of the removal strategy, as the default
+        order of the lines is not the one they have been reserved in.
+        """
+        lines = move.move_line_ids.filtered(
+            lambda ml: ml.barcode_scan_state == "pending"
+            and float_compare(
+                ml.qty_picked,
+                ml.quantity,
+                precision_rounding=ml.product_uom_id.rounding,
+            )
+            < 0
+        )
+        lines = lines or move.move_line_ids
+        # Avoid searching quants when there is only one place to go
+        if len(lines.location_id) <= 1:
+            return lines[:1]
+        quant_position = {}
+        quants = self.env["stock.quant"]._gather(move.product_id, move.location_id)
+        for position, quant in enumerate(quants):
+            key = (quant.location_id, quant.lot_id, quant.package_id, quant.owner_id)
+            quant_position.setdefault(key, position)
+        return lines.sorted(
+            lambda ml: quant_position.get(
+                (ml.location_id, ml.lot_id, ml.package_id, ml.owner_id), len(quants)
+            )
+        )[:1]
+
     def get_sorted_move_lines(self, move_lines):
         location_field = self.option_group_id.location_field_to_sort
         if not location_field:
@@ -215,12 +244,16 @@ class WizStockBarcodesReadPicking(models.TransientModel):
             )
         else:
             # Stock moves
+            locations = {
+                sm: (self._get_guided_move_line(sm) or sm)[location_field]
+                for sm in move_lines
+            }
             move_lines = move_lines.sorted(
                 lambda sm: (
-                    (sm.move_line_ids[:1] or sm)[location_field].posx,
-                    (sm.move_line_ids[:1] or sm)[location_field].posy,
-                    (sm.move_line_ids[:1] or sm)[location_field].posz,
-                    (sm.move_line_ids[:1] or sm)[location_field].complete_name,
+                    locations[sm].posx,
+                    locations[sm].posy,
+                    locations[sm].posz,
+                    locations[sm].complete_name,
                 )
             )
         return move_lines
@@ -328,6 +361,7 @@ class WizStockBarcodesReadPicking(models.TransientModel):
             keep_vals = {}
         else:
             keep_vals = self._convert_to_write(self._cache)
+        guided_location = self.todo_line_id.location_id
         self.fill_todo_records()
         if self.forced_todo_key:
             # pending_move_ids also lists done lines when show_pending_moves is
@@ -342,7 +376,8 @@ class WizStockBarcodesReadPicking(models.TransientModel):
         else:
             self.determine_todo_action()
         self.action_show_step()
-        if keep_vals:
+        # The values read are not valid when the user has to go to another location
+        if keep_vals and self.todo_line_id.location_id == guided_location:
             self.update_keep_values(keep_vals)
 
     def action_done(self):
@@ -1210,12 +1245,11 @@ class WizStockBarcodesReadPicking(models.TransientModel):
                 }
             )
         else:
+            guided_line = self._get_guided_move_line(line) or line
             vals.update(
                 {
-                    "location_id": (line.move_line_ids[:1] or line).location_id.id,
-                    "location_dest_id": (
-                        line.move_line_ids[:1] or line
-                    ).location_dest_id.id,
+                    "location_id": guided_line.location_id.id,
+                    "location_dest_id": guided_line.location_dest_id.id,
                     "uom_id": line.product_id.uom_id.id,
                     "line_ids": [(6, 0, line.move_line_ids.ids)],
                     "stock_move_ids": [(6, 0, line.ids)],
