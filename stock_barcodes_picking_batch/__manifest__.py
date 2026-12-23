@@ -7,6 +7,7 @@
     "author": "Tecnativa, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/stock-logistics-barcode",
     "license": "AGPL-3",
+    "maintainers": ["carlosdauden", "sergio-teruel"],
     "category": "Extra Tools",
     "depends": ["stock_barcodes", "stock_picking_batch"],
     "data": [
