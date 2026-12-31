@@ -267,6 +267,91 @@ class TestStockBarcodesPicking(TestCommonStockBarcodes):
         self.assertEqual(sml.location_dest_id, self.location_2)
         self.assertEqual(sml.qty_picked, 1.0)
 
+    def _create_picking_in_other_source(self):
+        """Reception whose move has another source than the picking, like the
+        ones of subcontracted products (see mrp_subcontracting)."""
+        subcontracting_location = self.env["stock.location"].create(
+            {
+                "name": "Subcontracting",
+                "usage": "supplier",
+                "location_id": self.supplier_location.location_id.id,
+            }
+        )
+        picking = self.env["stock.picking"].create(
+            {
+                "location_id": self.supplier_location.id,
+                "location_dest_id": self.stock_location.id,
+                "partner_id": self.partner_agrolite.id,
+                "picking_type_id": self.picking_type_in.id,
+                "move_ids": [
+                    Command.create(
+                        {
+                            "name": self.product_wo_tracking.name,
+                            "product_id": self.product_wo_tracking.id,
+                            "product_uom_qty": 2,
+                            "product_uom": self.product_wo_tracking.uom_id.id,
+                            "location_id": subcontracting_location.id,
+                            "location_dest_id": self.stock_location.id,
+                        }
+                    )
+                ],
+            }
+        )
+        picking.action_confirm()
+        self.assertEqual(picking.location_id, self.supplier_location)
+        self.assertEqual(picking.move_line_ids.location_id, subcontracting_location)
+        action = picking.action_barcode_scan()
+        wiz = self.ScanReadPicking.browse(action["res_id"])
+        self.assertEqual(wiz.location_id, self.supplier_location)
+        return picking, wiz, subcontracting_location
+
+    def test_in_move_source_differs_from_picking(self):
+        # The scan is only processed without destination if it is optional
+        self.barcode_option_group_in.option_ids.filtered(
+            lambda op: op.field_name == "location_dest_id"
+        ).write({"required": False, "filled_default": False})
+        for location_dest in (self.env["stock.location"], self.stock_location):
+            with self.subTest(location_dest=location_dest.name):
+                picking, wiz, source = self._create_picking_in_other_source()
+                sml = picking.move_line_ids
+                wiz.location_dest_id = location_dest
+                # The planned line is used, no other one is created
+                for qty_picked in (1.0, 2.0):
+                    self.action_barcode_scanned(wiz, self.product_wo_tracking.barcode)
+                    self.assertEqual(picking.move_line_ids, sml)
+                    self.assertEqual(sml.qty_picked, qty_picked)
+                self.assertEqual(sml.location_id, source)
+                self.assertEqual(sml.location_dest_id, self.stock_location)
+
+    def test_in_without_destination_keeps_putaway(self):
+        self.barcode_option_group_in.option_ids.filtered(
+            lambda op: op.field_name == "location_dest_id"
+        ).write({"required": False, "filled_default": False})
+        self.env["stock.putaway.rule"].create(
+            {
+                "product_id": self.product_wo_tracking.id,
+                "location_in_id": self.stock_location.id,
+                "location_out_id": self.location_1.id,
+            }
+        )
+        picking, wiz, _source = self._create_picking_in_other_source()
+        sml = picking.move_line_ids
+        self.assertEqual(sml.location_dest_id, self.location_1)
+        for qty_picked in (1.0, 2.0):
+            self.action_barcode_scanned(wiz, self.product_wo_tracking.barcode)
+            self.assertEqual(picking.move_line_ids, sml)
+            self.assertEqual(sml.qty_picked, qty_picked)
+        self.assertEqual(sml.location_dest_id, self.location_1)
+
+    def test_in_new_line_locations_from_move(self):
+        picking, wiz, source = self._create_picking_in_other_source()
+        picking.move_line_ids.unlink()
+        wiz.location_dest_id = False
+        wiz.product_id = self.product_wo_tracking
+        line = wiz.create_new_stock_move_line(picking.move_ids, 1.0)
+        self.assertEqual(line.location_id, source)
+        self.assertEqual(line.location_dest_id, self.stock_location)
+
     def test_in_units_read_stay_when_another_bin_is_chosen(self):
         picking = self.env["stock.picking"].create(
             {

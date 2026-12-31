@@ -388,14 +388,23 @@ class WizStockBarcodesReadPicking(models.TransientModel):
             )
         ):
             self.result_package_id = self.package_id
+        location = self.location_id
+        if candidate_move and self._is_default_incoming_source(picking):
+            location = candidate_move.location_id
+        # The destination is optional on the screen but required on the line
+        location_dest = (
+            self.location_dest_id
+            or candidate_move.location_dest_id
+            or picking.location_dest_id
+        )
         vals = {
             "picking_id": picking.id,
             "move_id": candidate_move.id,
             "qty_picked": available_qty,
             "product_uom_id": (self.product_uom_id or self.product_id.uom_id).id,
             "product_id": self.product_id.id,
-            "location_id": self.location_id.id,
-            "location_dest_id": self.location_dest_id.id,
+            "location_id": location.id,
+            "location_dest_id": location_dest.id,
             "lot_id": self.lot_id.id,
             "lot_name": self.lot_name,
             "barcode_scan_state": "done_forced",
@@ -433,12 +442,34 @@ class WizStockBarcodesReadPicking(models.TransientModel):
                 return False
         return True
 
+    def _is_default_incoming_source(self, picking):
+        """Whether the source is just the one receptions are opened with, i.e. it
+        was not chosen by the user."""
+        return (
+            self.picking_type_code == "incoming"
+            and self.location_id == picking.location_id
+        )
+
+    def _match_line_source_location(self, line):
+        """The moves of a reception can have another source than their picking:
+        subcontracted products come from the subcontracting location while the
+        picking keeps the vendor location."""
+        return line.location_id == self.location_id or (
+            self._is_default_incoming_source(line.picking_id)
+            and line.location_id == line.move_id.location_id
+        )
+
     def _get_candidate_stock_move_lines(self, moves_todo, sml_vals):
+        # Without a destination on the screen the one planned on the line applies
+        # (e.g. set by putaway), so the following units are added to the same line
         candidate_lines = moves_todo.mapped("move_line_ids").filtered(
             lambda line: (
                 # l.picking_id == self.picking_id and
-                line.location_id == self.location_id
-                and line.location_dest_id == self.location_dest_id
+                self._match_line_source_location(line)
+                and (
+                    not self.location_dest_id
+                    or line.location_dest_id == self.location_dest_id
+                )
                 and line.product_id == self.product_id
             )
         )
@@ -476,7 +507,7 @@ class WizStockBarcodesReadPicking(models.TransientModel):
                 candidate_lines = moves_todo.mapped("move_line_ids").filtered(
                     lambda line: (
                         not line.qty_picked
-                        and line.location_id == self.location_id
+                        and self._match_line_source_location(line)
                         and line.product_id == self.product_id
                         and (
                             line.location_dest_id == self.picking_location_dest_id
@@ -498,7 +529,7 @@ class WizStockBarcodesReadPicking(models.TransientModel):
             # move line.
             candidate_lines = moves_todo.mapped("move_line_ids").filtered(
                 lambda line: (
-                    line.location_id == self.location_id
+                    self._match_line_source_location(line)
                     and line.product_id == self.product_id
                     and line.location_dest_id != self.picking_location_dest_id
                 )
