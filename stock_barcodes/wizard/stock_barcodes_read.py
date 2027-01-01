@@ -1030,6 +1030,8 @@ class WizStockBarcodesRead(models.AbstractModel):
             if self._name == "wiz.stock.barcodes.read.inventory":
                 self.display_read_quant = True
                 self._refresh_inventory_quants()
+        if isinstance(res, dict) and not res.get("type"):
+            return bool(res)
         return res
 
     def action_add_scan_manual(self):
